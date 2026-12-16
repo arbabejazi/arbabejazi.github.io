@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbab · Data engineering portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a data engineering manager, with a hero, career timeline, case study cards that open into full write-ups, role-based positioning tabs, skills and a working process. Dark plum design with rose accents and an illustrated data-flow picture. Also called a resume site, personal homepage or case-study portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#231629;--card:#2b1c33;--line:#3d2b46;--ink:#fff;--mute:#c9bcd3;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:300;max-width:22ch}
+a{color:var(--rose)}a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.band{padding:88px 0;border-top:1px solid var(--line)}.band.alt{background:var(--bg2)}
+.kick{color:var(--rose);font-weight:600;font-size:14px;margin:0 0 12px}
+.lead{color:var(--mute);font-size:17px;max-width:66ch;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;font-size:15px;cursor:pointer}
+.btn.p{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags span{font-size:13px;padding:4px 11px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:#1a0f1fe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-family:"Inter Tight";font-size:18px;margin-inline-end:auto}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--rose);color:#1a0f1f;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 10px;white-space:nowrap}nav a:hover{color:var(--ink)}
+@media(max-width:860px){nav{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><b>AR</b>Arbab</a>
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a><a href="#case-studies">Case studies</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#approach">Approach</a>
+  </nav>
+  <a class="btn p li" href="https://www.linkedin.com/" style="min-height:40px">Connect on LinkedIn</a>
+</div></header>
+
+<main id="home">
+<style>
+.hero{padding:64px 0 80px;background:radial-gradient(900px 500px at 85% 20%,#3a1f3f 0,transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.who{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:15px;margin-bottom:22px}
+.pill{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--rose);color:var(--rose)}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:300;letter-spacing:-.01em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;max-width:560px}
+.stats div{border-top:1px solid var(--line);padding-top:12px}.stats b{display:block;font:300 34px/1 "Inter Tight";color:var(--ink)}.stats span{font-size:13px;color:var(--mute)}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:560px}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="who"><strong style="color:var(--ink)">Arbab</strong><span>Data Engineering Manager · Full Stack Data Engineer</span><span>Abu Dhabi · GMT+4</span><span class="pill">Open to new roles</span></div>
+    <h1>I turn messy, multi-source data into platforms people can search, trust and decide on.</h1>
+    <p class="lead">About ten years across the Azure data platform, open lakehouse stacks and applied analytics, in government, entertainment, retail and steel. I design the pipelines, write the mappings, model the entities and stay for the questions the business asks next.</p>
+    <div class="cta"><a class="btn p li" href="https://www.linkedin.com/">Connect on LinkedIn</a><a class="btn" href="#case-studies">Read the case studies</a></div>
+    <div class="stats">
+      <div><b>10 yrs</b><span>in data since 2016</span></div>
+      <div><b>8</b><span>case studies, end to end</span></div>
+      <div><b>4</b><span>industries delivered in</span></div>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 560 480" role="img">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8f7aa8"/><stop offset="1" stop-color="#ff8fa3"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2544"/><stop offset="1" stop-color="#231629"/></linearGradient>
+      </defs>
+      <rect x="0" y="0" width="560" height="480" rx="28" fill="url(#g2)" stroke="#3d2b46"/>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#c9bcd3">
+        <text x="34" y="46">Sources</text><text x="222" y="46">Medallion</text><text x="418" y="46">Serve</text>
+      </g>
+      <g fill="#2b1c33" stroke="#4b3656">
+        <rect x="30" y="66" width="130" height="50" rx="10"/><rect x="30" y="132" width="130" height="50" rx="10"/><rect x="30" y="198" width="130" height="50" rx="10"/><rect x="30" y="264" width="130" height="50" rx="10"/><rect x="30" y="330" width="130" height="50" rx="10"/><rect x="30" y="396" width="130" height="50" rx="10"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#fff">
+        <text x="48" y="96">CSV · JSON</text><text x="48" y="162">PDF · XML</text><text x="48" y="228">Oracle CDC</text><text x="48" y="294">Kafka events</text><text x="48" y="360">IoT sensors</text><text x="48" y="426">Agency feeds</text>
+      </g>
+      <g fill="none" stroke="url(#g1)" stroke-width="2" opacity=".75">
+        <path d="M160 91 C200 91 190 150 218 150"/><path d="M160 157 C195 157 195 150 218 150"/><path d="M160 223 C195 223 195 240 218 240"/><path d="M160 289 C195 289 195 240 218 240"/><path d="M160 355 C195 355 195 330 218 330"/><path d="M160 421 C200 421 190 330 218 330"/>
+        <path d="M352 150 C385 150 380 200 410 200"/><path d="M352 240 C385 240 385 240 410 240"/><path d="M352 330 C385 330 380 290 410 290"/>
+      </g>
+      <rect x="218" y="114" width="134" height="72" rx="12" fill="#5a3b33"/><text x="236" y="145" font-family="Inter Tight" font-size="18" fill="#fff">Bronze</text><text x="236" y="166" font-family="Inter" font-size="12" fill="#e9d2c8">raw, as landed</text>
+      <rect x="218" y="204" width="134" height="72" rx="12" fill="#5d5a6b"/><text x="236" y="235" font-family="Inter Tight" font-size="18" fill="#fff">Silver</text><text x="236" y="256" font-family="Inter" font-size="12" fill="#e2e0ea">cleansed, conformed</text>
+      <rect x="218" y="294" width="134" height="72" rx="12" fill="#7a6123"/><text x="236" y="325" font-family="Inter Tight" font-size="18" fill="#fff">Gold</text><text x="236" y="346" font-family="Inter" font-size="12" fill="#f2e6c4">entities, KPIs</text>
+      <rect x="410" y="170" width="122" height="150" rx="14" fill="#ff8fa3"/>
+      <g font-family="Inter,sans-serif" font-size="13" fill="#1a0f1f" font-weight="600"><text x="426" y="200">Search index</text><text x="426" y="228">Profiles</text><text x="426" y="256">Dashboards</text><text x="426" y="284">LLM Q&amp;A</text></g>
+      <g fill="#ff8fa3"><circle cx="190" cy="120" r="3.5"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="198" cy="300" r="3.5"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="382" cy="240" r="3.5"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle></g>
+      <text x="410" y="350" font-family="Inter" font-size="12" fill="#c9bcd3">quality checks</text><text x="410" y="368" font-family="Inter" font-size="12" fill="#c9bcd3">at every hop</text>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
+.tl .when{color:var(--mute);font-size:14px}.tl .when b{display:block;color:var(--rose);font-weight:600;font-size:15px}
+.tl h3{font-size:24px;font-weight:500}.tl .org{color:var(--mute);margin:4px 0 10px}
+.tl ul{margin:0;padding-left:18px;color:#e8e0ee}.tl ul li{display:list-item;padding:3px 0;border:0}
+@media(max-width:700px){.tl li{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <p class="kick">Experience</p>
+  <h2>Ten years, from reporting analyst to data platform lead.</h2>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px;margin-top:40px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--rose)}
+.cat{font-size:13px;color:var(--rose);margin:0 0 10px}.card h3{font-size:22px;font-weight:500}.card p.s{color:var(--mute);font-size:15px;margin:10px 0 18px}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.mets b{display:block;font:500 20px/1.15 "Inter Tight"}.mets span{font-size:12.5px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+.ctx{font-size:13px;color:var(--dusk);margin-top:14px}
+</style>
+<section class="band alt" id="case-studies"><div class="wrap">
+  <p class="kick">Case studies</p>
+  <h2>Production work, with the decisions left in.</h2>
+  <p class="lead">Each write-up follows the same shape: the context, how the data flows, the calls I made and why, and what shipped. Work from current and confidential engagements is generalised; no client data or internal names.</p>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:36px;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px Inter;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#1a0f1f;border-color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.panel h3{font-size:clamp(24px,3vw,32px);font-weight:300}.panel ul{padding-left:18px;color:#e8e0ee}.panel .alts{color:var(--mute);font-size:14px}
+.ev a{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.ev a span{display:block;color:var(--mute);font-size:13px}
+@media(max-width:800px){.panel{grid-template-columns:1fr;padding:22px}}
+</style>
+<section class="band" id="roles"><div class="wrap">
+  <p class="kick">Roles</p>
+  <h2>Where I fit on your team.</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" role="tabpanel" id="panel"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:40px}
+.sk div{border-top:2px solid var(--dusk);padding-top:18px}.sk h3{font-size:21px;font-weight:500}.sk p{color:var(--mute);font-size:15px;margin:6px 0 0}
+.cred{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:40px}
+.cred div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.cred b{font:500 19px "Inter Tight";display:block}.cred span{color:var(--mute);font-size:14px}
+</style>
+<section class="band alt" id="skills"><div class="wrap">
+  <p class="kick">Skills</p>
+  <h2>The stack I've shipped on, not just read about.</h2>
+  <div class="sk" id="sk"></div>
+  <div class="cred">
+    <div><b>Palantir Foundry Certification</b><span>2025 · Foundry data engineering</span></div>
+    <div><b>Mentor, Scaler and Springboard</b><span>Guiding learners into data roles</span></div>
+    <div><b>Business cases for executives</b><span>Five-year cost and benefit models for analytics programmes</span></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:0;margin-top:44px;counter-reset:s}
+.steps div{padding:22px 18px 22px 0;border-top:1px solid var(--line);position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#1a0f1f;font-weight:700;margin-bottom:14px}
+.steps b{display:block;font:500 19px "Inter Tight"}.steps span{color:var(--mute);font-size:14.5px}
+</style>
+<section class="band" id="approach"><div class="wrap">
+  <p class="kick">Approach</p>
+  <h2>How a new source becomes something people use.</h2>
+  <div class="steps">
+    <div><b>Map the sources</b><span>Sit with owners, list every feed, its grain and its quirks.</span></div>
+    <div><b>Write the mapping</b><span>Source-to-target logic the engineering team can build from.</span></div>
+    <div><b>Land bronze</b><span>Ingest as-is, replayable, with CDC or events where it matters.</span></div>
+    <div><b>Conform silver</b><span>Cleanse, standardise codes, prune columns, deduplicate.</span></div>
+    <div><b>Model gold</b><span>Entities, profiles and KPIs at a grain the business agrees on.</span></div>
+    <div><b>Serve and check</b><span>Indexes, dashboards and AI on top, with quality checks in every DAG.</span></div>
+  </div>
+</div></section>
+
+<style>
+.close{padding:96px 0;background:var(--rose);color:#1a0f1f}
+.close h2{color:#1a0f1f;max-width:20ch;font-size:clamp(32px,5vw,52px)}.close p{max-width:60ch;font-size:17px}
+.close .btn{border-color:#1a0f1f;color:#1a0f1f}.close .btn.p{background:#1a0f1f;color:var(--rose)}
+</style>
+<section class="close"><div class="wrap">
+  <p style="font-weight:600;margin:0 0 12px">Next step</p>
+  <h2>Have messy data and a decision waiting on it?</h2>
+  <p>I'm based in Abu Dhabi and open to data engineering, analytics engineering and data modelling roles across the UAE, or abroad with sponsorship.</p>
+  <div class="cta"><a class="btn p li" href="https://www.linkedin.com/">Message me on LinkedIn</a><a class="btn" href="#case-studies">Back to case studies</a></div>
+</div></section>
+</main>
+
+<style>
+#detail{display:none}
+.dh{padding:56px 0 48px;background:radial-gradient(800px 420px at 90% 0,#3a1f3f 0,transparent 70%)}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
+.dh h1{font-size:clamp(32px,5vw,54px);font-weight:300;max-width:22ch;margin-top:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.meta span{display:block;font-size:13px;color:var(--mute)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.big b{display:block;font:300 clamp(24px,3.4vw,36px)/1.05 "Inter Tight";color:var(--rose)}.big span{color:var(--mute);font-size:14px}
+@media(max-width:700px){.big{grid-template-columns:1fr}}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding:56px 0 80px}
+.body h2{font-size:clamp(24px,3vw,32px);margin:44px 0 14px}.body h2:first-child{margin-top:0}.body p,.body li{color:#e8e0ee;max-width:70ch}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:18px 0}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;flex:1 1 150px}.flow div b{display:block;color:var(--rose);font-size:13px;font-weight:600}
+.dec{display:grid;gap:12px}.dec div{border-left:3px solid var(--rose);padding:4px 0 4px 16px}.dec b{display:block}
+aside .box{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+@media(max-width:900px){.body{grid-template-columns:1fr}aside .box{position:static}}
+</style>
+<main id="detail"></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:48px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer b{color:var(--ink);display:block;margin-bottom:8px}footer a{color:var(--mute);display:block;padding:3px 0;text-decoration:none}footer a:hover{color:var(--ink)}
+@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+  <div><b>Arbab · Data engineering and analytics</b>Abu Dhabi, UAE. Open to new roles.<br><span style="font-size:13px">Work is described from delivered projects; confidential client details are generalised.</span></div>
+  <div><b>Proof</b><a href="#case-studies">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills and credentials</a></div>
+  <div><b>Connect</b><a class="li" href="https://www.linkedin.com/">LinkedIn</a><a href="#roles">Roles I fit</a><a href="#approach">How I work</a></div>
+</div></footer>
+
+<script>
+{
+const LINKEDIN = 'https://www.linkedin.com/'; // replace with your profile URL
+document.querySelectorAll('a.li').forEach(a => a.href = LINKEDIN);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const jobs = [
+  {when:'May 2025 – Present', where:'Abu Dhabi', role:'Data Engineering Manager · Full Stack Data Engineer', org:'Presight, a G42 company', pts:['Built medallion pipelines (bronze, silver, gold) and an Elasticsearch layer behind search dashboards on national-scale government data','Modelled person and vehicle entities across five to six sources, with deduplication and an agreed grain','Wrote source-to-target mappings, data models and KPIs for new datasets; Airflow 3 DAGs with in-pipeline quality checks','Built Data Loom, a multi-agent AI data analyst with hybrid PII masking']},
+  {when:'Jan 2025 – May 2025', where:'India', role:'Retail analytics', org:"Papa John's India", pts:['Store performance, marketing and own-label item reporting','Catchment analysis to choose where the next store should open']},
+  {when:'Mar 2022 – Oct 2024', where:'Abu Dhabi', role:'Data Analytics Manager', org:'Miral (Yas Island destinations)', pts:['Delivered 10+ use cases in the NOOR programme: pass segmentation, churn retention, cross-sell bundles and next best action','Store-level pricing analytics and A/B tests with Bain across Ferrari World, Warner Bros. World, Yas Waterworld and SeaWorld','Built business cases and five-year cost and benefit models for executives; supported ADF pipelines and finance reconciliation']},
+  {when:'2018 – 2021', where:'India', role:'Data Analyst → Data Scientist', org:'Tata IQ (Croma, Tata Steel)', pts:['Croma: weekly cashback, article growth, loyalty and monthly pin-code catchment reports','Tata Steel: IoT sensor pipelines and predictive models for blast furnace coke quality']},
+  {when:'Since Sep 2016', where:'India', role:'Analytics and data science', org:'Tredence Analytics · Evalueserve', pts:['Data analyst at Tredence; maintained a production pricing analytics model at Evalueserve']}
+];
+document.getElementById('tl').innerHTML = jobs.map(j => `<li><div class="when"><b>${j.when}</b>${j.where}</div><div><h3>${j.role}</h3><p class="org">${j.org}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></li>`).join('');
+
+const cs = [
+ {id:'medallion', cat:'Government data platform', title:'Medallion lakehouse and search layer for national-scale government data',
+  sum:'Raw agency feeds turned into cleansed, joined, searchable entities behind an investigator-style search dashboard.',
+  m:[['3 layers','bronze, silver and gold'],['Search','Elasticsearch index layer on gold'],['S2T','mappings owned end to end']],
+  ctx:'Presight (G42) · 2025 – Present', role:'Data modeller and lead on mappings', stack:['Spark','Iceberg','Nessie','Kyuubi','StarRocks','Airflow','Elasticsearch','SeaTunnel','Kubernetes'],
+  why:'New government datasets kept arriving in different shapes, and every downstream team was re-cleaning the same raw files. Analysts needed one place to search people, vehicles and venues, with logic they could trace back to source.',
+  flow:[['Bronze','land every feed as-is'],['Silver','cleanse, standardise codes, prune columns'],['Gold','joins and business logic into entities'],['Index','Elasticsearch documents per entity'],['Serve','search dashboard and profiles']],
+  dec:[['Mappings before code','I wrote source-to-target mappings and logic first, so the engineering team built from a spec rather than from guesses.'],['Standardise once, in silver','Shared codes such as emirate codes are standardised in one layer, so every gold table agrees.'],['Index from gold, not raw','The search layer reads modelled entities, so what users find matches what reports count.']],
+  ship:['A repeatable bronze → silver → gold pattern for each newly arrived dataset','Person profiles and indexes for major venue and transport datasets','Data models, KPIs and pipelines for synthetic test datasets (students, institutes, licences)']},
+ {id:'entity', cat:'Entity resolution', title:'One vehicle profile from five to six government sources',
+  sum:'Registration, enforcement and insurance records merged into a single, deduplicated vehicle entity.',
+  m:[['5–6','source systems merged'],['Chassis','chosen as the entity grain'],['Dedup','across overlapping feeds']],
+  ctx:'Presight (G42) · 2025 – Present', role:'Data modeller', stack:['Spark','SQL','Iceberg','Elasticsearch','Python'],
+  why:'Each source described the same vehicle differently. Plates change hands and carry several parts; chassis numbers do not. Without one agreed grain, the same car showed up as several records.',
+  flow:[['Sources','5–6 registration, enforcement and insurance feeds'],['Standardise','plates, emirate codes, formats'],['Match','link records to one chassis'],['Deduplicate','resolve conflicts and overlaps'],['Profile','one indexed vehicle record']],
+  dec:[['Chassis as the grain','A vehicle is its chassis; the plate is an attribute that can move, modelled as its own multi-part entity.'],['Standardise before matching','Code and format clean-up in silver made matching simpler and explainable.'],['Keep lineage per field','Each profile field points back to the source it came from, so users can check it.']],
+  ship:['A single vehicle profile and index used by the search dashboard','A reusable matching and deduplication pattern for other entities']},
+ {id:'dataloom', cat:'Applied AI', title:'Data Loom: a multi-agent AI data analyst with PII masking',
+  sum:'Drop in any file; it reads, profiles, masks personal data, writes documentation and answers questions about it.',
+  m:[['4+','formats: PDF, CSV, XML, JSON'],['Hybrid','regex plus Qwen NER for PII'],['Q&A','chat with the data via an LLM']],
+  ctx:'Presight (G42) · 2025 – 2026', role:'Builder', stack:['Python','Multi-agent orchestration','Qwen (NER)','Regex rules','LLM Q&A'],
+  why:'Profiling and documenting a new dataset took analysts days, and sensitive fields had to be found by hand before anyone else could look at the data.',
+  flow:[['Read','any file format'],['Profile','types, nulls, distributions'],['Mask PII','regex rules, then Qwen NER'],['Document','high-level data docs'],['Ask','LLM answers over the data']],
+  dec:[['Regex first, model second','Structured identifiers are caught cheaply and exactly by rules; the NER model handles names and free text that rules miss.'],['Separate agents per job','Reading, profiling, masking and documenting are separate agents, so each can be tested and improved alone.'],['Mask before chat','The LLM only sees masked data, so the Q&A step never exposes personal fields.']],
+  ship:['A working AI analyst covering file reading, profiling, PII masking, documentation and Q&A']},
+ {id:'lakehouse', cat:'Data engineering', title:'Pipeline engineering on an open lakehouse with Airflow 3',
+  sum:'YAML-authored DAGs, CDC and event-triggered loads, with data quality checks built into each pipeline.',
+  m:[['Airflow 3','YAML-authored DAGs'],['In-DAG DQ','table and column checks'],['CDC + Kafka','GoldenGate and event triggers']],
+  ctx:'Presight (G42) · 2025 – Present', role:'Data engineer', stack:['Airflow 3','Spark','Iceberg','Nessie','Kyuubi','Kafka','Oracle GoldenGate','Python','OBS SDK'],
+  why:'Pipelines on the platform had to be declarative, auditable and safe to re-run, and bad data had to be caught before it reached gold, not after a dashboard looked wrong.',
+  flow:[['Ingest','GoldenGate CDC and Kafka producers'],['Trigger','asset-triggered, not polled'],['Transform','Spark operators incl. encryption and encoding'],['Check','SQLTableCheck and SQLColumnCheck'],['Monitor','pipeline monitoring test matrix']],
+  dec:[['DAGs as YAML','Declarative DAGs are easier to review and generate than hand-written Python.'],['Quality checks inside the DAG','A failed check stops the run, so bad data never lands downstream.'],['Event-triggered instead of streaming','Kafka-triggered asset pipelines gave near-real-time loads without running a streaming engine.']],
+  ship:['Kafka producer pipelines for real-time telemetry','Tested transformation and cipher operators on Spark, Nessie, Iceberg and Kyuubi','A test case matrix for the pipeline monitoring UI']},
+ {id:'noor', cat:'Entertainment and leisure', title:'Annual pass segmentation, retention and next best action',
+  sum:'A programme of 10+ analytics use cases that moved from models into the guest app and marketing emails.',
+  m:[['10+','use cases delivered'],['5-year','cost and benefit model'],['Live','next best action in guest channels']],
+  ctx:'Miral · NOOR programme · 2022 – 2024', role:'Data Analytics Manager, with consultants', stack:['Python','SQL','Azure Data Factory','Segmentation','Churn modelling','Recommendation'],
+  why:'Annual pass holders were treated as one group. The business wanted to know who was valuable, who was about to lapse, and what to offer each guest next.',
+  flow:[['Segment','high value, saver and more'],['Predict','smart retention churn model'],['Recommend','cross-sell and bundles'],['Act','next best action'],['Deliver','guest concierge app and emailers']],
+  dec:[['Business case first','I built the retention business case and five-year cost and benefit estimates before scaling, so executives funded the right use cases.'],['Ship into channels','Recommendations went into the concierge app and emailers, not a slide.'],['Look outward too','Competitor analysis across parks in Saudi Arabia and the UAE framed the pricing of passes and bundles.']],
+  ship:['Pass segmentation, churn retention, cross-sell and next best action models','Integration with the guest concierge app and marketing emailers']},
+ {id:'pricing', cat:'Pricing analytics', title:'Store-level pricing and A/B testing across four theme parks',
+  sum:'With Bain, measured which products and price points worked at each store, and tested changes before rolling them out.',
+  m:[['4','theme parks covered'],['Store-level','price and product view'],['A/B','tests on revenue uplift']],
+  ctx:'Miral, with Bain · 2022 – 2024', role:'Analytics lead', stack:['SQL','Python','Experiment design','Retail analytics'],
+  why:'Prices were set park-wide, while store performance varied widely across Ferrari World, Warner Bros. World, Yas Waterworld and SeaWorld.',
+  flow:[['Baseline','store and product performance'],['Hypothesis','price and range changes'],['Test','A/B by store'],['Measure','revenue uplift'],['Roll out','winners only']],
+  dec:[['Store, not park','Analysing at store level showed winners and losers that park averages hid.'],['Test before rollout','Changes went live only after an A/B result.']],
+  ship:['A store-level pricing view and an A/B testing routine across four parks']},
+ {id:'steel', cat:'Industrial IoT', title:'Blast furnace sensor pipelines and coke quality prediction',
+  sum:'Sensor data from the furnace into models that predicted coke strength and quality.',
+  m:[['IoT','furnace sensor pipelines'],['CSR','coke strength prediction'],['Process','coal and coke quality']],
+  ctx:'Tata IQ for Tata Steel · 2018 – 2021', role:'Data scientist', stack:['Python','SQL','Time series','Regression'],
+  why:'Coke strength after reaction (CSR) affects furnace efficiency, but lab results arrive late. Operators wanted an earlier signal.',
+  flow:[['Sensors','furnace and process readings'],['Pipeline','clean, align by time'],['Features','process and material inputs'],['Model','predict CSR and strength loss'],['Use','early warning for operators']],
+  dec:[['Align on process time','Sensor and lab data were joined on when material went through the process, not when it was logged.']],
+  ship:['Sensor ingestion pipelines and predictive models for coke quality']},
+ {id:'retail', cat:'Retail analytics', title:'Retail reporting and catchment analysis for store growth',
+  sum:'Weekly and monthly reporting for a national electronics chain, and catchment work to choose the next store site.',
+  m:[['Weekly','cashback, growth and loyalty'],['Pin code','level catchment'],['Next store','site selection']],
+  ctx:"Tata IQ (Croma) · Papa John's India", role:'Analyst', stack:['SQL','Excel','BI reporting','Geo analysis'],
+  why:'Store teams needed regular, trusted numbers, and expansion decisions needed to know where customers actually came from.',
+  flow:[['Transactions','store, brand, item'],['Reports','weekly and monthly'],['Catchment','customers by pin code'],['Decide','where to open next']],
+  dec:[['Same numbers every week','Fixed definitions for growth and loyalty so trends could be compared over time.']],
+  ship:["Croma cashback, article growth, loyalty and catchment reports","Papa John's store performance, marketing and own-label reports and a next-store catchment study"]}
+];
+
+document.getElementById('cards').innerHTML = cs.map(c => `<a class="card" href="#cs-${c.id}"><p class="cat">${c.cat}</p><h3>${c.title}</h3><p class="s">${c.sum}</p><div class="mets">${c.m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="ctx">${c.ctx}</p></a>`).join('');
+
+const roles = [
+ {k:'Data Engineer', h:'Pipelines that land, conform and serve data at government scale.', p:'Hands-on with Spark, Iceberg, Nessie, Kyuubi and Airflow 3, plus earlier Azure Data Factory work.', pts:['Medallion pipelines from raw feeds to search indexes','CDC with Oracle GoldenGate and Kafka-triggered loads','Quality checks inside every DAG'], alt:'Senior Data Engineer · Lead Data Engineer · Head of Data Engineering', ev:['medallion','lakehouse','entity']},
+ {k:'Analytics Engineer', h:'Models and KPIs the business can trust and reuse.', p:'I sit between engineering and the business: mappings, models, metrics and the definitions behind them.', pts:['Source-to-target mappings and gold-layer models','KPI design for new datasets','Consistent metric definitions over time'], alt:'Analytics Engineer · Lead Analytics Engineer', ev:['medallion','entity','retail']},
+ {k:'Data & BI Analyst', h:'From a question to a decision, with the numbers to back it.', p:'Segmentation, churn, pricing and A/B tests, and reporting that runs every week.', pts:['10+ use cases on the NOOR programme','A/B tested pricing across four parks','Executive business cases and five-year models'], alt:'Lead Data Analyst · Customer Insights Lead · Business Insight Analyst', ev:['noor','pricing','retail']},
+ {k:'Data Modeller', h:'Getting the grain right before anything gets built.', p:'Entity design, IDs, standardisation and column pruning for newly arrived datasets.', pts:['Chassis-grain vehicle entity across five to six sources','Person and venue profiles','ID design and code standardisation'], alt:'Data Modeler · Data Architect', ev:['entity','medallion','lakehouse']},
+ {k:'Foundry & AI data', h:'Ontology-style thinking and AI on top of governed data.', p:'Palantir Foundry certified (2025), with an AI data analyst and pipeline assistant work behind me.', pts:['Multi-agent AI analyst with PII masking','Entity and profile modelling','Quality and assurance built into pipelines'], alt:'Foundry Data Engineer · Data Quality & Assurance Engineer', ev:['dataloom','entity','lakehouse']}
+];
+const byId = Object.fromEntries(cs.map(c=>[c.id,c]));
+const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+tabs.innerHTML = roles.map((r,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===0}" data-i="${i}">${r.k}</button>`).join('');
+const showRole = i => {
+  const r = roles[i];
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.i==i));
+  panel.innerHTML = `<div><p class="kick">For teams hiring a ${r.k.toLowerCase()}</p><h3>${r.h}</h3><p>${r.p}</p><ul>${r.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="alts">Also fits: ${r.alt}</p><div class="cta" style="margin-top:18px"><a class="btn p" href="${LINKEDIN}">Talk on LinkedIn</a></div></div><div class="ev"><p class="kick">Evidence</p>${r.ev.map(id=>`<a href="#cs-${id}">${byId[id].title}<span>${byId[id].m[0][0]} · ${byId[id].m[0][1]}</span></a>`).join('')}</div>`;
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRole(+b.dataset.i); });
+tabs.addEventListener('keydown', e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const cur = +tabs.querySelector('[aria-selected=true]').dataset.i; const n = (cur + (e.key==='ArrowRight'?1:-1) + roles.length) % roles.length; showRole(n); tabs.children[n].focus(); });
+showRole(0);
+
+const skills = [
+ ['Pipelines and orchestration','Batch, CDC and event-triggered loads.',['Airflow 3','Spark','Kafka','SeaTunnel','Oracle GoldenGate','Azure Data Factory']],
+ ['Lakehouse and serving','Open table formats and fast query layers.',['Iceberg','Nessie','Kyuubi','StarRocks','Elasticsearch','Object storage']],
+ ['Modelling and quality','Getting the grain and definitions right.',['Medallion design','Source-to-target mapping','Entity resolution','SQL check operators','OpenMetadata']],
+ ['Analytics and data science','Questions that end in decisions.',['Segmentation','Churn models','A/B testing','Pricing analytics','Catchment analysis','Business cases']],
+ ['Applied AI','AI on top of governed, masked data.',['Multi-agent systems','LLM Q&A','Qwen NER','PII masking','MCP servers']],
+ ['Platform and languages','Where it all runs.',['Python','SQL','Kubernetes','Keycloak','Apache Ranger','Azure data platform','Palantir Foundry']]
+];
+document.getElementById('sk').innerHTML = skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p><div class="tags">${s[2].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+
+const home = document.getElementById('home'), detail = document.getElementById('detail');
+const renderCase = c => {
+  const others = cs.filter(x=>x.id!==c.id).slice(0,8).filter((x,i,a)=>x.cat!==c.cat).slice(0,3);
+  detail.innerHTML = `<section class="dh"><div class="wrap">
+    <p class="crumb"><a href="#case-studies">Case studies</a> / ${c.cat}</p>
+    <h1>${c.title}</h1><p class="lead">${c.sum}</p>
+    <div class="meta"><div><span>Context</span>${c.ctx}</div><div><span>My role</span>${c.role}</div><div><span>Area</span>${c.cat}</div></div>
+    <div class="big">${c.m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  </div></section>
+  <div class="wrap body"><article>
+    <h2>Why this existed</h2><p>${c.why}</p>
+    <h2>How the data flows</h2><div class="flow">${c.flow.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>
+    <h2>Key decisions</h2><div class="dec">${c.dec.map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join('')}</div>
+    <h2>What shipped</h2><ul>${c.ship.map(s=>`<li>${s}</li>`).join('')}</ul>
+    <h2>Related work</h2><div class="rel">${others.map(o=>`<a class="card" href="#cs-${o.id}"><p class="cat">${o.cat}</p><h3 style="font-size:19px">${o.title}</h3></a>`).join('')}</div>
+  </article><aside><div class="box"><p class="kick">Stack</p><div class="tags">${c.stack.map(t=>`<span>${t}</span>`).join('')}</div><div style="margin-top:22px;display:grid;gap:10px"><a class="btn p" href="${LINKEDIN}">Discuss this work</a><a class="btn" href="#case-studies">All case studies</a></div></div></aside></div>`;
+};
+const route = () => {
+  const h = location.hash.slice(1);
+  const c = h.startsWith('cs-') && byId[h.slice(3)];
+  if (c) { renderCase(c); home.style.display='none'; detail.style.display='block'; window.scrollTo(0,0); document.title = c.title + ' · Arbab'; }
+  else { detail.style.display='none'; home.style.display='block'; document.title = 'Arbab · Data engineering portfolio'; if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } }
+};
+addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
