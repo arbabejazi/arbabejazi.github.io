@@ -4,247 +4,1047 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arbab · Data engineering portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a data engineering manager, with a hero, career timeline, case study cards that open into full write-ups, role-based positioning tabs, skills and a working process. Dark plum design with rose accents and an illustrated data-flow picture. Also called a resume site, personal homepage or case-study portfolio.">
+<meta name="claude:search" content="A personal portfolio website for a data engineering manager: hero with a data-flow infographic, a career timeline chart, skills matrix, case studies that open into illustrated write-ups, role tabs and a process diagram. Clean white layout with plum and rose accents. Also called a resume site or case-study portfolio.">
+<meta name="description" content="Arbab — Data Engineering Manager in Abu Dhabi. Data platforms, pipelines, entity modelling and analytics, with case studies.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#231629;--card:#2b1c33;--line:#3d2b46;--ink:#fff;--mute:#c9bcd3;--rose:#ff8fa3;--dusk:#8f7aa8}
+:root{color-scheme:light;--bg:#fff;--alt:#f7f1f5;--ink:#1a0f1f;--mute:#5e5266;--line:#e7dde5;--card:#fff;--plum:#1a0f1f;--plum2:#2b1c33;--rose:#d6365f;--rose-soft:#ffe3ea;--dusk:#6b5a86;--dusk-soft:#ece6f3;--bronze:#a0522d;--silver:#6e7381;--gold:#b8860b;--onDark:#fff;--onDarkMute:#cdbfd6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
-h2{font-size:clamp(30px,4.4vw,46px);font-weight:300;max-width:22ch}
-a{color:var(--rose)}a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.band{padding:88px 0;border-top:1px solid var(--line)}.band.alt{background:var(--bg2)}
-.kick{color:var(--rose);font-weight:600;font-size:14px;margin:0 0 12px}
-.lead{color:var(--mute);font-size:17px;max-width:66ch;margin:16px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:transparent;font-size:15px;cursor:pointer}
-.btn.p{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags span{font-size:13px;padding:4px 11px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line);color:var(--mute)}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:500;max-width:24ch}
+p{margin:0 0 1em}a{color:var(--rose)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.band{padding:88px 0}.band.alt{background:var(--alt)}.band.dark{background:var(--plum);color:var(--onDark)}
+.kick{color:var(--rose);font-weight:600;font-size:15px;margin:0 0 10px}
+.lead{color:var(--mute);font-size:19px;max-width:62ch;margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer}
+.btn.p{background:var(--rose);border-color:var(--rose);color:#fff}.btn:hover{border-color:var(--rose)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--dusk-soft);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{overflow-x:auto}
+#detail{display:none}
+@media(max-width:600px){body{font-size:16px}.band{padding:64px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="sr" href="#home">Skip to content</a>
 
 <style>
-header{position:sticky;top:0;z-index:20;background:#1a0f1fe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-family:"Inter Tight";font-size:18px;margin-inline-end:auto}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--rose);color:#1a0f1f;font-size:15px}
-nav{display:flex;gap:4px;overflow-x:auto}nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 10px;white-space:nowrap}nav a:hover{color:var(--ink)}
-@media(max-width:860px){nav{display:none}}
+/* ---------- Sticky nav ---------- */
+.p-nav{position:sticky;top:0;z-index:50;background:rgba(26,15,31,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);color:var(--onDark)}
+.p-nav .pn-bar{display:flex;align-items:center;gap:16px;min-height:68px}
+.p-nav .pn-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--onDark);font:600 18px/1 "Inter Tight",Inter,sans-serif;margin-inline-end:auto;white-space:nowrap}
+.p-nav .pn-logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--rose);color:#fff;font:700 15px/1 "Inter Tight",Inter,sans-serif}
+.p-nav .pn-logo small{display:block;font:500 12.5px/1.2 Inter,sans-serif;color:var(--onDarkMute);margin-top:3px}
+.p-nav .pn-links{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.p-nav .pn-links a{display:block;color:var(--onDarkMute);text-decoration:none;font:500 15px/1 Inter,sans-serif;padding:12px 12px;border-radius:10px;white-space:nowrap;transition:color .15s,background .15s}
+.p-nav .pn-links a:hover{color:var(--onDark);background:rgba(255,255,255,.06)}
+.p-nav .pn-links a[aria-current="true"]{color:var(--onDark);box-shadow:inset 0 -2px 0 var(--rose);border-radius:10px 10px 2px 2px}
+.p-nav .pn-li{min-height:42px;padding:0 18px;font-size:14.5px}
+.p-nav .pn-li svg{width:18px;height:18px}
+.p-nav .pn-menu{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:var(--onDark);font:600 15px Inter,sans-serif;cursor:pointer}
+.p-nav .pn-menu svg{width:20px;height:20px}
+.p-nav .pn-menu .pn-x{display:none}
+.p-nav .pn-menu[aria-expanded="true"] .pn-x{display:block}
+.p-nav .pn-menu[aria-expanded="true"] .pn-burger{display:none}
+.p-nav .pn-drop{display:none}
+@media(max-width:940px){
+  .p-nav .pn-desk{display:none}
+  .p-nav .pn-menu{display:inline-flex}
+  .p-nav .pn-drop{position:absolute;left:0;right:0;top:100%;background:var(--plum);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.35);padding:8px 0 20px}
+  .p-nav .pn-drop.open{display:block}
+  .p-nav .pn-drop .pn-links{flex-direction:column;align-items:stretch;gap:0}
+  .p-nav .pn-drop .pn-links a{font-size:17px;padding:15px 4px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .p-nav .pn-drop .pn-links a[aria-current="true"]{box-shadow:inset 3px 0 0 var(--rose);padding-left:14px}
+  .p-nav .pn-drop .pn-li{display:flex;width:100%;margin-top:18px;min-height:48px;font-size:16px}
+}
+@media(max-width:420px){.p-nav .pn-logo small{display:none}.p-nav .pn-menu .pn-mlabel{display:none}.p-nav .pn-menu{padding:0}}
+
+/* ---------- Hero (dark plum) ---------- */
+.p-hero .ph-band{background:var(--plum);color:var(--onDark);padding:72px 0 84px}
+.p-hero .ph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.p-hero .ph-who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;color:var(--onDarkMute);font-size:15px;margin:0 0 24px}
+.p-hero .ph-who strong{color:var(--onDark);font-weight:600}
+.p-hero .ph-who span{display:inline-flex;align-items:center;gap:6px}
+.p-hero .ph-who svg{width:17px;height:17px}
+.p-hero .ph-open{padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,227,234,.1);border:1px solid rgba(255,227,234,.35);color:var(--rose-soft);font-weight:500;font-size:14px}
+.p-hero .ph-open i{width:8px;height:8px;border-radius:50%;background:#ff7d9c;box-shadow:0 0 0 3px rgba(255,125,156,.25)}
+.p-hero h1{font-size:clamp(34px,4.8vw,56px);font-weight:500;line-height:1.08;letter-spacing:-.02em;max-width:19ch;color:var(--onDark)}
+.p-hero h1 em{font-style:normal;text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:4px;text-underline-offset:7px}
+.p-hero .ph-lead{color:var(--onDarkMute);font-size:19px;line-height:1.65;max-width:52ch;margin:24px 0 0}
+.p-hero .ph-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.p-hero .ph-cta .btn svg{width:18px;height:18px}
+.p-hero .ph-cta .btn:not(.p){background:transparent;color:var(--onDark);border-color:rgba(255,255,255,.3)}
+.p-hero .ph-cta .btn:not(.p):hover{border-color:var(--onDark)}
+.p-hero .ph-band a:focus-visible{outline-color:#ff9ab3}
+
+/* Infographic */
+.p-hero .ph-fig{margin:0;background:var(--plum2);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:22px 20px 18px}
+.p-hero .ph-fig-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin:0 4px 14px}
+.p-hero .ph-fig-h b{font:500 17px/1.3 "Inter Tight",Inter,sans-serif;color:var(--onDark)}
+.p-hero .ph-fig-h span{font-size:13.5px;color:var(--onDarkMute)}
+.p-hero .ph-svg{display:block;width:100%;height:auto}
+.p-hero .ph-svg-tall{display:none;max-width:420px;margin:0 auto}
+.p-hero .ph-fig figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 4px 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);font-size:14px;color:var(--onDarkMute)}
+.p-hero .ph-fig figcaption span{display:inline-flex;align-items:center;gap:8px}
+.p-hero .ph-key{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--rose);color:#fff}
+.p-hero .ph-key svg{width:13px;height:13px;stroke-width:2.6}
+.p-hero .ph-sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.p-hero .ph-flow{stroke-dasharray:5 7;animation:ph-dash 1.8s linear infinite}
+@keyframes ph-dash{to{stroke-dashoffset:-24}}
+
+@media(max-width:1000px){
+  .p-hero .ph-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .p-hero .ph-fig{max-width:680px}
+}
+@media(max-width:640px){
+  .p-hero .ph-band{padding:48px 0 60px}
+  .p-hero .ph-lead{font-size:17.5px}
+  .p-hero .ph-svg-wide{display:none}
+  .p-hero .ph-svg-tall{display:block}
+  .p-hero .ph-fig{padding:18px 12px 14px;border-radius:20px}
+  .p-hero .ph-cta .btn{flex:1 1 220px}
+}
+
+/* ---------- Career at a glance ---------- */
+.p-hero .ph-glance{background:var(--alt);padding:56px 0 64px;border-bottom:1px solid var(--line)}
+.p-hero .ph-glance-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:26px}
+.p-hero .ph-glance h2{font-size:clamp(24px,2.8vw,30px);font-weight:500;max-width:none}
+.p-hero .ph-glance-h p{margin:0;color:var(--mute);font-size:16px}
+.p-hero .ph-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.p-hero .ph-tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.p-hero .ph-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--rose-soft);color:var(--rose);margin-bottom:8px}
+.p-hero .ph-ic svg{width:22px;height:22px}
+.p-hero .ph-num{font:500 clamp(34px,3.6vw,42px)/1 "Inter Tight",Inter,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.p-hero .ph-num small{font-size:.5em;font-weight:500;color:var(--mute);margin-left:4px;letter-spacing:0}
+.p-hero .ph-lbl{font-weight:600;font-size:16px;color:var(--ink)}
+.p-hero .ph-sub{font-size:14.5px;color:var(--mute);line-height:1.5}
+.p-hero .ph-tile a{color:var(--rose);font-weight:600;font-size:14.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px}
+.p-hero .ph-tile a:hover{text-decoration:underline}
+.p-hero .ph-tile a svg{width:16px;height:16px}
+.p-hero .ph-ind-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.p-hero .ph-inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0;padding:0;list-style:none}
+.p-hero .ph-inds li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--dusk-soft)}
+.p-hero .ph-inds li>span:first-child{grid-row:1/3;padding-top:1px}
+.p-hero .ph-inds svg{width:22px;height:22px;color:var(--dusk)}
+.p-hero .ph-inds b{font-size:15px;font-weight:600;line-height:1.25}
+.p-hero .ph-inds span{font-size:13.5px;color:var(--mute);line-height:1.35}
+@media(max-width:400px){.p-hero .ph-inds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1080px){
+  .p-hero .ph-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-hero .ph-tile-ind{grid-column:1/-1;order:-1}
+}
+@media(max-width:560px){
+  .p-hero .ph-tiles{grid-template-columns:minmax(0,1fr)}
+  .p-hero .ph-glance{padding:44px 0 52px}
+}
 </style>
-<header><div class="wrap">
-  <a class="logo" href="#top"><b>AR</b>Arbab</a>
-  <nav aria-label="Main">
-    <a href="#experience">Experience</a><a href="#case-studies">Case studies</a><a href="#roles">Roles</a><a href="#skills">Skills</a><a href="#approach">Approach</a>
+
+<header class="p-nav"><div class="wrap pn-bar">
+  <a class="pn-logo" href="#top" aria-label="Arbab, back to top"><b aria-hidden="true">AR</b><span>Arbab<small>Data Engineering Manager</small></span></a>
+  <nav class="pn-desk" aria-label="Main">
+    <ul class="pn-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#case-studies">Case studies</a></li>
+      <li><a href="#roles">Roles</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </nav>
-  <a class="btn p li" href="https://www.linkedin.com/in/arbab-ejazi/" style="min-height:40px">Connect on LinkedIn</a>
+  <a class="btn p pn-li pn-desk" href="https://www.linkedin.com/in/arbab-ejazi/" rel="noopener"><span data-icon="linkedin"></span>LinkedIn</a>
+  <button class="pn-menu" type="button" aria-expanded="false" aria-controls="pn-drop">
+    <svg class="pn-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="pn-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    <span class="pn-mlabel">Menu</span><span class="sr"> (site navigation)</span>
+  </button>
+  <div class="pn-drop" id="pn-drop">
+    <nav class="wrap" aria-label="Main (mobile)">
+      <ul class="pn-links">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#case-studies">Case studies</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn p pn-li" href="https://www.linkedin.com/in/arbab-ejazi/" rel="noopener"><span data-icon="linkedin"></span>Connect on LinkedIn</a>
+    </nav>
+  </div>
 </div></header>
-
 <main id="home">
-<style>
-.hero{padding:64px 0 80px;background:radial-gradient(900px 500px at 85% 20%,#3a1f3f 0,transparent 70%),var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
-.who{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--mute);font-size:15px;margin-bottom:22px}
-.pill{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--rose);color:var(--rose)}
-.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:300;letter-spacing:-.01em}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;max-width:560px}
-.stats div{border-top:1px solid var(--line);padding-top:12px}.stats b{display:block;font:300 34px/1 "Inter Tight";color:var(--ink)}.stats span{font-size:13px;color:var(--mute)}
-.art svg{width:100%;height:auto;display:block}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{order:-1;max-width:560px}}
-</style>
-<section class="hero" id="top"><div class="wrap">
+
+
+<div class="p-hero">
+<section class="ph-band" id="top" aria-labelledby="ph-title"><div class="wrap ph-grid">
   <div>
-    <div class="who"><strong style="color:var(--ink)">Arbab</strong><span>Data Engineering Manager · Full Stack Data Engineer</span><span>Abu Dhabi · GMT+4</span><span class="pill">Open to new roles</span></div>
-    <h1>I turn messy, multi-source data into platforms people can search, trust and decide on.</h1>
-    <p class="lead">About ten years across the Azure data platform, open lakehouse stacks and applied analytics, in government, entertainment, retail and steel. I design the pipelines, write the mappings, model the entities and stay for the questions the business asks next.</p>
-    <div class="cta"><a class="btn p li" href="https://www.linkedin.com/in/arbab-ejazi/">Connect on LinkedIn</a><a class="btn" href="#case-studies">Read the case studies</a></div>
-    <div class="stats">
-      <div><b>10 yrs</b><span>in data since 2016</span></div>
-      <div><b>8</b><span>case studies, end to end</span></div>
-      <div><b>4</b><span>industries delivered in</span></div>
+    <p class="ph-who">
+      <strong>Arbab</strong>
+      <span>Data Engineering Manager · Full Stack Data Engineer</span>
+      <span><span data-icon="map"></span>Abu Dhabi · GMT+4</span>
+      <span class="ph-open"><i aria-hidden="true"></i>Open to new roles</span>
+    </p>
+    <h1 id="ph-title">I turn messy, multi-source data into platforms people can <em>search, trust and decide on.</em></h1>
+    <p class="ph-lead">About ten years across the Azure data platform, open lakehouse stacks and applied analytics, in government, entertainment, retail and steel. I design the pipelines, write the mappings, model the entities and stay for the questions the business asks next.</p>
+    <div class="ph-cta">
+      <a class="btn p" href="https://www.linkedin.com/in/arbab-ejazi/" rel="noopener"><span data-icon="linkedin"></span>Connect on LinkedIn</a>
+      <a class="btn" href="#case-studies">Read the case studies<span data-icon="arrow"></span></a>
     </div>
   </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 560 480" role="img">
+
+  <figure class="ph-fig">
+    <div class="ph-fig-h"><b>How data moves through my pipelines</b><span>Sources → medallion layers → serve</span></div>
+
+    <!-- shared symbols (kept off-screen, not display:none, so <use> works everywhere) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#8f7aa8"/><stop offset="1" stop-color="#ff8fa3"/></linearGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2544"/><stop offset="1" stop-color="#231629"/></linearGradient>
+        <marker id="ph-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9z" fill="#cdbfd6"/></marker>
+        <symbol id="ph-chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d6365f"/><path d="m7 12.5 3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="ph-i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+        <symbol id="ph-i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></g></symbol>
+        <symbol id="ph-i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></g></symbol>
+        <symbol id="ph-i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></g></symbol>
       </defs>
-      <rect x="0" y="0" width="560" height="480" rx="28" fill="url(#g2)" stroke="#3d2b46"/>
-      <g font-family="Inter,sans-serif" font-size="13" fill="#c9bcd3">
-        <text x="34" y="46">Sources</text><text x="222" y="46">Medallion</text><text x="418" y="46">Serve</text>
-      </g>
-      <g fill="#2b1c33" stroke="#4b3656">
-        <rect x="30" y="66" width="130" height="50" rx="10"/><rect x="30" y="132" width="130" height="50" rx="10"/><rect x="30" y="198" width="130" height="50" rx="10"/><rect x="30" y="264" width="130" height="50" rx="10"/><rect x="30" y="330" width="130" height="50" rx="10"/><rect x="30" y="396" width="130" height="50" rx="10"/>
-      </g>
-      <g font-family="Inter,sans-serif" font-size="13" fill="#fff">
-        <text x="48" y="96">CSV · JSON</text><text x="48" y="162">PDF · XML</text><text x="48" y="228">Oracle CDC</text><text x="48" y="294">Kafka events</text><text x="48" y="360">IoT sensors</text><text x="48" y="426">Agency feeds</text>
-      </g>
-      <g fill="none" stroke="url(#g1)" stroke-width="2" opacity=".75">
-        <path d="M160 91 C200 91 190 150 218 150"/><path d="M160 157 C195 157 195 150 218 150"/><path d="M160 223 C195 223 195 240 218 240"/><path d="M160 289 C195 289 195 240 218 240"/><path d="M160 355 C195 355 195 330 218 330"/><path d="M160 421 C200 421 190 330 218 330"/>
-        <path d="M352 150 C385 150 380 200 410 200"/><path d="M352 240 C385 240 385 240 410 240"/><path d="M352 330 C385 330 380 290 410 290"/>
-      </g>
-      <rect x="218" y="114" width="134" height="72" rx="12" fill="#5a3b33"/><text x="236" y="145" font-family="Inter Tight" font-size="18" fill="#fff">Bronze</text><text x="236" y="166" font-family="Inter" font-size="12" fill="#e9d2c8">raw, as landed</text>
-      <rect x="218" y="204" width="134" height="72" rx="12" fill="#5d5a6b"/><text x="236" y="235" font-family="Inter Tight" font-size="18" fill="#fff">Silver</text><text x="236" y="256" font-family="Inter" font-size="12" fill="#e2e0ea">cleansed, conformed</text>
-      <rect x="218" y="294" width="134" height="72" rx="12" fill="#7a6123"/><text x="236" y="325" font-family="Inter Tight" font-size="18" fill="#fff">Gold</text><text x="236" y="346" font-family="Inter" font-size="12" fill="#f2e6c4">entities, KPIs</text>
-      <rect x="410" y="170" width="122" height="150" rx="14" fill="#ff8fa3"/>
-      <g font-family="Inter,sans-serif" font-size="13" fill="#1a0f1f" font-weight="600"><text x="426" y="200">Search index</text><text x="426" y="228">Profiles</text><text x="426" y="256">Dashboards</text><text x="426" y="284">LLM Q&amp;A</text></g>
-      <g fill="#ff8fa3"><circle cx="190" cy="120" r="3.5"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="198" cy="300" r="3.5"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="382" cy="240" r="3.5"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle></g>
-      <text x="410" y="350" font-family="Inter" font-size="12" fill="#c9bcd3">quality checks</text><text x="410" y="368" font-family="Inter" font-size="12" fill="#c9bcd3">at every hop</text>
     </svg>
-  </div>
+
+    <!-- Wide version (tablet / desktop) -->
+    <svg class="ph-svg ph-svg-wide" viewBox="0 0 600 420" role="img" aria-labelledby="ph-w-t ph-w-d" font-family="Inter,system-ui,sans-serif">
+      <title id="ph-w-t">Data-flow diagram: six kinds of source land in bronze, are conformed in silver, modelled in gold, then served.</title>
+      <desc id="ph-w-d">Sources: CSV and JSON files, PDF and XML documents, Oracle CDC, Kafka events, IoT sensors and agency feeds. All land in Bronze (raw, as landed, replayable), then Silver (cleansed, codes standardised, deduplicated), then Gold (entities and KPIs at an agreed grain). Gold serves a search index on Elasticsearch, person and vehicle profiles, dashboards and LLM question answering over masked data. A quality check runs at every hop.</desc>
+
+      <!-- column headers -->
+      <g font-size="13" font-weight="600" fill="#cdbfd6">
+        <text x="20" y="20">Sources</text>
+        <text x="232" y="20">Medallion layers</text>
+        <text x="448" y="20">Serve</text>
+      </g>
+
+      <!-- sources -->
+      <g fill="#3a2845" stroke="rgba(255,255,255,.14)">
+        <rect x="20" y="36" width="156" height="46" rx="10"/><rect x="20" y="96" width="156" height="46" rx="10"/><rect x="20" y="156" width="156" height="46" rx="10"/>
+        <rect x="20" y="216" width="156" height="46" rx="10"/><rect x="20" y="276" width="156" height="46" rx="10"/><rect x="20" y="336" width="156" height="46" rx="10"/>
+      </g>
+      <g fill="#ff9ab3"><circle cx="38" cy="59" r="4"/><circle cx="38" cy="119" r="4"/><circle cx="38" cy="179" r="4"/><circle cx="38" cy="239" r="4"/><circle cx="38" cy="299" r="4"/><circle cx="38" cy="359" r="4"/></g>
+      <g font-size="14" fill="#fff">
+        <text x="52" y="64">CSV · JSON files</text><text x="52" y="124">PDF · XML docs</text><text x="52" y="184">Oracle CDC</text>
+        <text x="52" y="244">Kafka events</text><text x="52" y="304">IoT sensors</text><text x="52" y="364">Agency feeds</text>
+      </g>
+
+      <!-- sources converge into bronze -->
+      <g fill="none" stroke="#8f7aa8" stroke-width="1.6" class="ph-flow">
+        <path d="M176 59 C204 59 204 100 228 100"/><path d="M176 119 C204 119 204 100 228 100"/><path d="M176 179 C206 179 204 100 228 100"/>
+        <path d="M176 239 C208 239 204 100 228 100"/><path d="M176 299 C210 299 204 100 228 100"/><path d="M176 359 C212 359 204 100 228 100"/>
+      </g>
+
+      <!-- layers -->
+      <rect x="232" y="44" width="160" height="104" rx="14" fill="#a0522d"/>
+      <text x="250" y="78" font-family="Inter Tight,Inter,sans-serif" font-size="20" font-weight="700" fill="#fff">Bronze</text>
+      <text x="250" y="102" font-size="13.5" fill="#fff">Raw, as landed</text>
+      <text x="250" y="122" font-size="13.5" fill="#fbe7dc">Replayable</text>
+
+      <rect x="232" y="178" width="160" height="104" rx="14" fill="#6e7381"/>
+      <text x="250" y="212" font-family="Inter Tight,Inter,sans-serif" font-size="20" font-weight="700" fill="#fff">Silver</text>
+      <text x="250" y="236" font-size="13.5" fill="#fff">Cleansed, conformed</text>
+      <text x="250" y="256" font-size="13.5" fill="#eceef3">Codes standardised</text>
+
+      <rect x="232" y="312" width="160" height="104" rx="14" fill="#b8860b"/>
+      <text x="250" y="346" font-family="Inter Tight,Inter,sans-serif" font-size="20" font-weight="700" fill="#1a0f1f">Gold</text>
+      <text x="250" y="370" font-size="13.5" fill="#1a0f1f">Entities, KPIs</text>
+      <text x="250" y="390" font-size="13.5" fill="#1a0f1f">Agreed grain</text>
+
+      <!-- layer-to-layer arrows with quality checks -->
+      <g stroke="#cdbfd6" stroke-width="1.8" fill="none" marker-end="url(#ph-ah)">
+        <path d="M312 150 V174"/><path d="M312 284 V308"/>
+      </g>
+      <use href="#ph-chk" x="322" y="152" width="20" height="20"/>
+      <use href="#ph-chk" x="322" y="286" width="20" height="20"/>
+
+      <!-- gold to serve -->
+      <path d="M392 364 H414" stroke="#cdbfd6" stroke-width="1.8" fill="none"/>
+      <g fill="none" stroke="#8f7aa8" stroke-width="1.6" class="ph-flow">
+        <path d="M414 364 C430 364 426 72 446 72"/><path d="M414 364 C432 364 428 160 446 160"/>
+        <path d="M414 364 C434 364 430 248 446 248"/><path d="M414 364 C436 364 432 336 446 336"/>
+      </g>
+      <use href="#ph-chk" x="396" y="340" width="20" height="20"/>
+
+      <!-- serve -->
+      <g fill="#d6365f"><rect x="448" y="40" width="140" height="64" rx="12"/><rect x="448" y="128" width="140" height="64" rx="12"/><rect x="448" y="216" width="140" height="64" rx="12"/><rect x="448" y="304" width="140" height="64" rx="12"/></g>
+      <g color="#fff"><use href="#ph-i-search" x="460" y="52" width="18" height="18"/><use href="#ph-i-users" x="460" y="140" width="18" height="18"/><use href="#ph-i-chart" x="460" y="228" width="18" height="18"/><use href="#ph-i-chat" x="460" y="316" width="18" height="18"/></g>
+      <g font-size="14" font-weight="600" fill="#fff"><text x="484" y="66">Search index</text><text x="484" y="154">Profiles</text><text x="484" y="242">Dashboards</text><text x="484" y="330">LLM Q&amp;A</text></g>
+      <g font-size="13" fill="#fff"><text x="460" y="91">Elasticsearch</text><text x="460" y="179">People, vehicles</text><text x="460" y="267">Search and KPIs</text><text x="460" y="355">Over masked data</text></g>
+    </svg>
+
+    <!-- Tall version (phones) -->
+    <svg class="ph-svg ph-svg-tall" viewBox="0 0 340 676" role="img" aria-labelledby="ph-t-t" font-family="Inter,system-ui,sans-serif">
+      <title id="ph-t-t">Data-flow diagram: CSV and JSON files, PDF and XML docs, Oracle CDC, Kafka events, IoT sensors and agency feeds land in Bronze (raw, replayable), then Silver (cleansed, codes standardised), then Gold (entities and KPIs at an agreed grain), which serves a search index, profiles, dashboards and LLM Q&amp;A. A quality check runs at every hop.</title>
+      <text x="6" y="16" font-size="13" font-weight="600" fill="#cdbfd6">Sources</text>
+      <g fill="#3a2845" stroke="rgba(255,255,255,.14)">
+        <rect x="6" y="28" width="160" height="42" rx="10"/><rect x="174" y="28" width="160" height="42" rx="10"/>
+        <rect x="6" y="78" width="160" height="42" rx="10"/><rect x="174" y="78" width="160" height="42" rx="10"/>
+        <rect x="6" y="128" width="160" height="42" rx="10"/><rect x="174" y="128" width="160" height="42" rx="10"/>
+      </g>
+      <g fill="#ff9ab3"><circle cx="22" cy="49" r="4"/><circle cx="190" cy="49" r="4"/><circle cx="22" cy="99" r="4"/><circle cx="190" cy="99" r="4"/><circle cx="22" cy="149" r="4"/><circle cx="190" cy="149" r="4"/></g>
+      <g font-size="14" fill="#fff">
+        <text x="34" y="54">CSV · JSON</text><text x="202" y="54">PDF · XML</text>
+        <text x="34" y="104">Oracle CDC</text><text x="202" y="104">Kafka events</text>
+        <text x="34" y="154">IoT sensors</text><text x="202" y="154">Agency feeds</text>
+      </g>
+      <path d="M86 172 C86 186 170 182 170 196 M254 172 C254 186 170 182 170 196" fill="none" stroke="#8f7aa8" stroke-width="1.6" class="ph-flow"/>
+      <path d="M170 194 V204" stroke="#cdbfd6" stroke-width="1.8" marker-end="url(#ph-ah)"/>
+
+      <rect x="6" y="208" width="328" height="74" rx="14" fill="#a0522d"/>
+      <text x="22" y="238" font-family="Inter Tight,Inter,sans-serif" font-size="19" font-weight="700" fill="#fff">Bronze</text>
+      <text x="22" y="262" font-size="13.5" fill="#fff">Raw, as landed · replayable</text>
+
+      <path d="M170 284 V312" stroke="#cdbfd6" stroke-width="1.8" marker-end="url(#ph-ah)"/>
+      <use href="#ph-chk" x="180" y="288" width="20" height="20"/>
+
+      <rect x="6" y="316" width="328" height="74" rx="14" fill="#6e7381"/>
+      <text x="22" y="346" font-family="Inter Tight,Inter,sans-serif" font-size="19" font-weight="700" fill="#fff">Silver</text>
+      <text x="22" y="370" font-size="13.5" fill="#fff">Cleansed · codes standardised</text>
+
+      <path d="M170 392 V420" stroke="#cdbfd6" stroke-width="1.8" marker-end="url(#ph-ah)"/>
+      <use href="#ph-chk" x="180" y="396" width="20" height="20"/>
+
+      <rect x="6" y="424" width="328" height="74" rx="14" fill="#b8860b"/>
+      <text x="22" y="454" font-family="Inter Tight,Inter,sans-serif" font-size="19" font-weight="700" fill="#1a0f1f">Gold</text>
+      <text x="22" y="478" font-size="13.5" fill="#1a0f1f">Entities, KPIs · agreed grain</text>
+
+      <path d="M170 500 V528" stroke="#cdbfd6" stroke-width="1.8" marker-end="url(#ph-ah)"/>
+      <use href="#ph-chk" x="180" y="504" width="20" height="20"/>
+
+      <text x="6" y="550" font-size="13" font-weight="600" fill="#cdbfd6">Serve</text>
+      <g fill="#d6365f"><rect x="6" y="562" width="160" height="50" rx="12"/><rect x="174" y="562" width="160" height="50" rx="12"/><rect x="6" y="620" width="160" height="50" rx="12"/><rect x="174" y="620" width="160" height="50" rx="12"/></g>
+      <g color="#fff"><use href="#ph-i-search" x="18" y="578" width="18" height="18"/><use href="#ph-i-users" x="186" y="578" width="18" height="18"/><use href="#ph-i-chart" x="18" y="636" width="18" height="18"/><use href="#ph-i-chat" x="186" y="636" width="18" height="18"/></g>
+      <g font-size="14" font-weight="600" fill="#fff"><text x="44" y="592">Search index</text><text x="212" y="592">Profiles</text><text x="44" y="650">Dashboards</text><text x="212" y="650">LLM Q&amp;A</text></g>
+    </svg>
+
+    <figcaption>
+      <span><i class="ph-key" aria-hidden="true"><span data-icon="check"></span></i>Quality check at every hop</span>
+      <span><i class="ph-sw" style="background:var(--bronze)" aria-hidden="true"></i><i class="ph-sw" style="background:var(--silver)" aria-hidden="true"></i><i class="ph-sw" style="background:var(--gold)" aria-hidden="true"></i>Bronze, silver, gold layers</span>
+    </figcaption>
+  </figure>
 </div></section>
 
+<section class="ph-glance" aria-labelledby="ph-glance-t"><div class="wrap">
+  <div class="ph-glance-h">
+    <h2 id="ph-glance-t">Career at a glance</h2>
+    <p>From reporting analyst to data platform lead.</p>
+  </div>
+  <ul class="ph-tiles">
+    <li class="ph-tile">
+      <span class="ph-ic" data-icon="layers" aria-hidden="true"></span>
+      <span class="ph-num">10<small>yrs</small></span>
+      <span class="ph-lbl">In data since 2016</span>
+      <span class="ph-sub">Career started in September 2016.</span>
+      <a href="#experience">See the timeline<span data-icon="arrow"></span></a>
+    </li>
+    <li class="ph-tile ph-tile-ind">
+      <div class="ph-ind-top"><span class="ph-num">4</span><span class="ph-lbl">Industries delivered in</span></div>
+      <ul class="ph-inds">
+        <li><span data-icon="shield"></span><b>Government</b><span>Presight, a G42 company</span></li>
+        <li><span data-icon="ticket"></span><b>Entertainment</b><span>Miral, Yas Island</span></li>
+        <li><span data-icon="store"></span><b>Retail</b><span>Croma, Papa John's India</span></li>
+        <li><span data-icon="factory"></span><b>Steel</b><span>Tata Steel, via Tata IQ</span></li>
+      </ul>
+    </li>
+    <li class="ph-tile">
+      <span class="ph-ic" data-icon="search" aria-hidden="true"></span>
+      <span class="ph-num">8</span>
+      <span class="ph-lbl">Case studies, end to end</span>
+      <span class="ph-sub">Context, data flow, decisions and what shipped.</span>
+      <a href="#case-studies">Read them<span data-icon="arrow"></span></a>
+    </li>
+    <li class="ph-tile">
+      <span class="ph-ic" data-icon="target" aria-hidden="true"></span>
+      <span class="ph-num">2025</span>
+      <span class="ph-lbl">Palantir Foundry certified</span>
+      <span class="ph-sub">Foundry data engineering.</span>
+      <a href="#skills">Skills and credentials<span data-icon="arrow"></span></a>
+    </li>
+  </ul>
+</div></section>
+</div>
+
 <style>
-.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
-.tl li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--line)}
-.tl .when{color:var(--mute);font-size:14px}.tl .when b{display:block;color:var(--rose);font-weight:600;font-size:15px}
-.tl h3{font-size:24px;font-weight:500}.tl .org{color:var(--mute);margin:4px 0 10px}
-.tl ul{margin:0;padding-left:18px;color:#e8e0ee}.tl ul li{display:list-item;padding:3px 0;border:0}
-@media(max-width:700px){.tl li{grid-template-columns:1fr;gap:8px}}
+/* ---------- Experience ---------- */
+.p-exp{--gov:var(--rose);--ent:var(--dusk);--ret:var(--gold);--stl:var(--silver)}
+.p-exp .p-exp-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:14.5px;color:var(--mute)}
+.p-exp .p-exp-legend li{display:flex;align-items:center;gap:8px}
+.p-exp .p-exp-sw{width:14px;height:14px;border-radius:4px;flex:none;background:var(--c)}
+.p-exp .p-exp-chart{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px 18px}
+.p-exp .p-exp-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center}
+.p-exp .p-exp-axis{margin-bottom:6px}
+.p-exp .p-exp-ticks{position:relative;height:22px;font-size:13px;color:var(--mute)}
+.p-exp .p-exp-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.p-exp .p-exp-ticks b{font-weight:500}
+.p-exp .p-exp-ticks .s{display:none}
+.p-exp .p-exp-rows{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.p-exp .p-exp-lab b{display:block;font:500 17px/1.25 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.p-exp .p-exp-lab span{display:block;font-size:13.5px;color:var(--mute);line-height:1.35}
+.p-exp .p-exp-track{position:relative;height:34px;border-radius:8px;background:var(--alt);
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / 9) 100%}
+.p-exp .p-exp-bar{position:absolute;top:5px;bottom:5px;min-width:10px;border-radius:6px;background:var(--c);transform-origin:left center}
+.p-exp .p-exp-bar.p-exp-split{background:repeating-linear-gradient(135deg,var(--ret) 0 10px,var(--stl) 10px 20px)}
+.p-exp .p-exp-bar.p-exp-open{border-radius:6px 0 0 6px;-webkit-mask-image:linear-gradient(to right,#000 70%,rgba(0,0,0,.45));mask-image:linear-gradient(to right,#000 70%,rgba(0,0,0,.45))}
+.p-exp .p-exp-now{position:absolute;top:-6px;bottom:-6px;right:0;width:2px;background:var(--ink);border-radius:2px}
+.p-exp .p-exp-chart.p-exp-anim .p-exp-bar{transform:scaleX(0)}
+.p-exp .p-exp-chart.p-exp-anim.p-exp-in .p-exp-bar{transform:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.p-exp .p-exp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.p-exp .p-exp-foot b{color:var(--ink);font-weight:600}
+
+.p-exp .p-exp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:18px;margin-top:40px}
+.p-exp .p-exp-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.p-exp .p-exp-head{display:flex;gap:14px;align-items:flex-start}
+.p-exp .p-exp-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,#fff)}
+.p-exp .p-exp-ic svg{width:22px;height:22px}
+.p-exp .p-exp-card h3{font:500 21px/1.25 "Inter Tight",Inter,sans-serif;margin:0}
+.p-exp .p-exp-org{margin:4px 0 0;color:var(--ink);font-weight:500;font-size:16px}
+.p-exp .p-exp-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.p-exp .p-exp-meta .p-exp-ind{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.p-exp .p-exp-meta .p-exp-ind i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.p-exp .p-exp-meta .p-exp-ind i.p-exp-split{background:linear-gradient(90deg,var(--ret) 50%,var(--stl) 50%)}
+.p-exp .p-exp-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.p-exp .p-exp-card li{position:relative;padding-left:20px;font-size:16px;line-height:1.55;max-width:62ch}
+.p-exp .p-exp-card li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.p-exp .p-exp-cs{margin-top:auto;padding-top:16px}
+.p-exp .p-exp-cs:empty{display:none}
+.p-exp .p-exp-cs p{margin:16px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.p-exp .p-exp-cs div{display:flex;flex-wrap:wrap;gap:8px}
+.p-exp .p-exp-cs a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--ink);text-decoration:none}
+.p-exp .p-exp-cs a:hover{border-color:var(--rose);color:var(--rose)}
+.p-exp .p-exp-cs a svg{width:16px;height:16px}
+.p-exp .p-exp-earlier{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:20px 24px;border:1px dashed var(--line);border-radius:18px;background:var(--alt)}
+.p-exp .p-exp-earlier .p-exp-ic{--c:var(--dusk)}
+.p-exp .p-exp-earlier b{display:block;font:500 18px/1.3 "Inter Tight",Inter,sans-serif}
+.p-exp .p-exp-earlier p{margin:4px 0 0;color:var(--mute);font-size:15.5px;max-width:70ch}
+@media(max-width:720px){
+  .p-exp .p-exp-chart{padding:18px 16px 14px}
+  .p-exp .p-exp-row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .p-exp .p-exp-axis .p-exp-lab{display:none}
+  .p-exp .p-exp-ticks .l{display:none}.p-exp .p-exp-ticks .s{display:inline}
+  .p-exp .p-exp-rows{gap:16px}
+  .p-exp .p-exp-card{padding:20px}
+}
+
+/* ---------- Skills ---------- */
+.p-skills .p-skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;margin-top:40px}
+.p-skills .p-skills-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.p-skills .p-skills-top{display:flex;gap:14px;align-items:center}
+.p-skills .p-skills-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--dusk-soft);color:var(--dusk)}
+.p-skills .p-skills-ic svg{width:22px;height:22px}
+.p-skills .p-skills-card h3{font:500 20px/1.25 "Inter Tight",Inter,sans-serif;margin:0}
+.p-skills .p-skills-card > p{color:var(--mute);font-size:15.5px;margin:12px 0 0}
+.p-skills h3.p-skills-sub{font:500 clamp(22px,2.6vw,28px)/1.2 "Inter Tight",Inter,sans-serif;margin:64px 0 0}
+.p-skills .p-skills-note{color:var(--mute);font-size:15.5px;max-width:66ch;margin:10px 0 0}
+.p-skills .p-skills-scroll{overflow-x:auto;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.p-skills table{width:100%;border-collapse:collapse;min-width:300px}
+.p-skills th,.p-skills td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.p-skills tr:last-child th,.p-skills tr:last-child td{border-bottom:0}
+.p-skills thead th{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.p-skills thead th span{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.p-skills tbody th{text-align:left;font-weight:500;font-size:15.5px}
+.p-skills tbody th .p-skills-rowic{display:inline-grid;vertical-align:middle;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:8px;background:var(--dusk-soft);color:var(--dusk)}
+.p-skills tbody th .p-skills-rowic svg{width:16px;height:16px}
+.p-skills .p-skills-dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--rose)}
+.p-skills .p-skills-no{display:inline-block;width:16px;height:2px;background:var(--line);vertical-align:middle}
+.p-skills .p-skills-ev{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:6px;max-width:22ch;margin-inline:auto}
+.p-skills .p-skills-cred{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:22px}
+.p-skills .p-skills-cred > div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.p-skills .p-skills-cred .p-skills-ic{background:var(--rose-soft);color:var(--rose)}
+.p-skills .p-skills-cred b{display:block;font:500 18px/1.3 "Inter Tight",Inter,sans-serif}
+.p-skills .p-skills-cred span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
+@media(max-width:720px){
+  .p-skills table{min-width:0;table-layout:fixed}
+  .p-skills thead th:first-child{width:36%}
+  .p-skills th,.p-skills td{padding:12px 3px}
+  .p-skills th:first-child{padding-left:12px}
+  .p-skills thead th{font-size:12.5px}
+  .p-skills tbody th{font-size:14px;line-height:1.35}
+  .p-skills .p-skills-dot{width:14px;height:14px}
+  .p-skills tbody th .p-skills-rowic{display:none}
+  .p-skills .p-skills-ev{display:none}
+  .p-skills thead th span{display:none}
+}
 </style>
-<section class="band" id="experience"><div class="wrap">
+
+<section class="band p-exp" id="experience"><div class="wrap">
   <p class="kick">Experience</p>
   <h2>Ten years, from reporting analyst to data platform lead.</h2>
-  <ol class="tl" id="tl"></ol>
+  <p class="lead">Four employers on one timeline, coloured by industry. Roles before 2018 are listed under the cards.</p>
+
+  <ul class="p-exp-legend" aria-label="Industry colours">
+    <li style="--c:var(--gov)"><i class="p-exp-sw"></i>Government</li>
+    <li style="--c:var(--ent)"><i class="p-exp-sw"></i>Entertainment and leisure</li>
+    <li style="--c:var(--ret)"><i class="p-exp-sw"></i>Retail</li>
+    <li style="--c:var(--stl)"><i class="p-exp-sw"></i>Steel</li>
+  </ul>
+
+  <figure class="p-exp-chart" style="margin-inline:0">
+    <figcaption class="sr">Timeline from 2018 to 2026. Tata IQ (Croma and Tata Steel), 2018 to 2021. Miral, March 2022 to October 2024. Papa John's India, January to May 2025. Presight, May 2025 to present.</figcaption>
+    <div class="p-exp-row p-exp-axis" aria-hidden="true">
+      <div class="p-exp-lab"></div>
+      <div class="p-exp-ticks">
+        <span style="left:5.556%"><b class="l">2018</b><b class="s">'18</b></span>
+        <span style="left:16.667%"><b class="l">2019</b><b class="s">'19</b></span>
+        <span style="left:27.778%"><b class="l">2020</b><b class="s">'20</b></span>
+        <span style="left:38.889%"><b class="l">2021</b><b class="s">'21</b></span>
+        <span style="left:50.0%"><b class="l">2022</b><b class="s">'22</b></span>
+        <span style="left:61.111%"><b class="l">2023</b><b class="s">'23</b></span>
+        <span style="left:72.222%"><b class="l">2024</b><b class="s">'24</b></span>
+        <span style="left:83.333%"><b class="l">2025</b><b class="s">'25</b></span>
+        <span style="left:94.444%"><b class="l">2026</b><b class="s">'26</b></span>
+      </div>
+    </div>
+    <ol class="p-exp-rows" aria-hidden="true">
+      <li class="p-exp-row" style="--c:var(--gov)">
+        <div class="p-exp-lab"><b>Presight</b><span>May 2025 – Present</span></div>
+        <div class="p-exp-track"><span class="p-exp-bar p-exp-open" style="left:81.481%;width:18.519%"></span><span class="p-exp-now"></span></div>
+      </li>
+      <li class="p-exp-row" style="--c:var(--ret)">
+        <div class="p-exp-lab"><b>Papa John's India</b><span>Jan 2025 – May 2025</span></div>
+        <div class="p-exp-track"><span class="p-exp-bar" style="left:77.778%;width:4.63%"></span></div>
+      </li>
+      <li class="p-exp-row" style="--c:var(--ent)">
+        <div class="p-exp-lab"><b>Miral</b><span>Mar 2022 – Oct 2024</span></div>
+        <div class="p-exp-track"><span class="p-exp-bar" style="left:46.296%;width:29.63%"></span></div>
+      </li>
+      <li class="p-exp-row">
+        <div class="p-exp-lab"><b>Tata IQ</b><span>2018 – 2021 · Croma, Tata Steel</span></div>
+        <div class="p-exp-track"><span class="p-exp-bar p-exp-split" style="left:0;width:44.444%"></span></div>
+      </li>
+    </ol>
+    <p class="p-exp-foot" aria-hidden="true"><span>Bars are drawn to scale by month where months are known.</span><span><b>Before 2018:</b> Tredence Analytics, Evalueserve (since Sep 2016)</span></p>
+  </figure>
+
+  <div class="p-exp-cards">
+    <article class="p-exp-card" style="--c:var(--gov)">
+      <div class="p-exp-head"><span class="p-exp-ic" data-icon="shield"></span><div><h3>Data Engineering Manager · Full Stack Data Engineer</h3><p class="p-exp-org">Presight, a G42 company</p></div></div>
+      <p class="p-exp-meta"><span>May 2025 – Present</span><span>Abu Dhabi</span><span class="p-exp-ind"><i></i>Government</span></p>
+      <ul>
+        <li>Built medallion pipelines (bronze, silver, gold) and an Elasticsearch layer behind search dashboards on national-scale government data</li>
+        <li>Modelled person and vehicle entities across five to six sources, with deduplication and an agreed grain</li>
+        <li>Wrote source-to-target mappings, data models and KPIs for new datasets; Airflow 3 DAGs with in-pipeline quality checks</li>
+        <li>Built Data Loom, a multi-agent AI data analyst with hybrid PII masking</li>
+      </ul>
+      <div class="p-exp-cs" data-cs="medallion,entity,dataloom,lakehouse"></div>
+    </article>
+    <article class="p-exp-card" style="--c:var(--ret)">
+      <div class="p-exp-head"><span class="p-exp-ic" data-icon="store"></span><div><h3>Retail analytics</h3><p class="p-exp-org">Papa John's India</p></div></div>
+      <p class="p-exp-meta"><span>Jan 2025 – May 2025</span><span>India</span><span class="p-exp-ind"><i></i>Retail</span></p>
+      <ul>
+        <li>Store performance, marketing and own-label item reporting</li>
+        <li>Catchment analysis to choose where the next store should open</li>
+      </ul>
+      <div class="p-exp-cs" data-cs="retail"></div>
+    </article>
+    <article class="p-exp-card" style="--c:var(--ent)">
+      <div class="p-exp-head"><span class="p-exp-ic" data-icon="ticket"></span><div><h3>Data Analytics Manager</h3><p class="p-exp-org">Miral (Yas Island destinations)</p></div></div>
+      <p class="p-exp-meta"><span>Mar 2022 – Oct 2024</span><span>Abu Dhabi</span><span class="p-exp-ind"><i></i>Entertainment and leisure</span></p>
+      <ul>
+        <li>Delivered 10+ use cases in the NOOR programme: pass segmentation, churn retention, cross-sell bundles and next best action</li>
+        <li>Store-level pricing analytics and A/B tests with Bain across Ferrari World, Warner Bros. World, Yas Waterworld and SeaWorld</li>
+        <li>Built business cases and five-year cost and benefit models for executives; supported ADF pipelines and finance reconciliation</li>
+      </ul>
+      <div class="p-exp-cs" data-cs="noor,pricing"></div>
+    </article>
+    <article class="p-exp-card" style="--c:var(--stl)">
+      <div class="p-exp-head"><span class="p-exp-ic" data-icon="factory"></span><div><h3>Data Analyst → Data Scientist</h3><p class="p-exp-org">Tata IQ (Croma, Tata Steel)</p></div></div>
+      <p class="p-exp-meta"><span>2018 – 2021</span><span>India</span><span class="p-exp-ind"><i class="p-exp-split"></i>Retail and steel</span></p>
+      <ul>
+        <li>Croma: weekly cashback, article growth, loyalty and monthly pin-code catchment reports</li>
+        <li>Tata Steel: IoT sensor pipelines and predictive models for blast furnace coke quality</li>
+      </ul>
+      <div class="p-exp-cs" data-cs="steel,retail"></div>
+    </article>
+  </div>
+
+  <div class="p-exp-earlier">
+    <span class="p-exp-ic" data-icon="chart"></span>
+    <div><b>Earlier: Tredence Analytics, Evalueserve (since Sep 2016)</b>
+    <p>Analytics and data science in India. Data analyst at Tredence; maintained a production pricing analytics model at Evalueserve. Exact dates for these roles aren't listed, so they sit outside the chart.</p></div>
+  </div>
 </div></section>
 
-<style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px;margin-top:40px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:var(--rose)}
-.cat{font-size:13px;color:var(--rose);margin:0 0 10px}.card h3{font-size:22px;font-weight:500}.card p.s{color:var(--mute);font-size:15px;margin:10px 0 18px}
-.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
-.mets b{display:block;font:500 20px/1.15 "Inter Tight"}.mets span{font-size:12.5px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
-.ctx{font-size:13px;color:var(--dusk);margin-top:14px}
-</style>
-<section class="band alt" id="case-studies"><div class="wrap">
-  <p class="kick">Case studies</p>
-  <h2>Production work, with the decisions left in.</h2>
-  <p class="lead">Each write-up follows the same shape: the context, how the data flows, the calls I made and why, and what shipped. Work from current and confidential engagements is generalised; no client data or internal names.</p>
-  <div class="grid" id="cards"></div>
-</div></section>
-
-<style>
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-top:36px;padding-bottom:4px}
-.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 15px Inter;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:#1a0f1f;border-color:var(--ink)}
-.panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
-.panel h3{font-size:clamp(24px,3vw,32px);font-weight:300}.panel ul{padding-left:18px;color:#e8e0ee}.panel .alts{color:var(--mute);font-size:14px}
-.ev a{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.ev a span{display:block;color:var(--mute);font-size:13px}
-@media(max-width:800px){.panel{grid-template-columns:1fr;padding:22px}}
-</style>
-<section class="band" id="roles"><div class="wrap">
-  <p class="kick">Roles</p>
-  <h2>Where I fit on your team.</h2>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="panel" role="tabpanel" id="panel"></div>
-</div></section>
-
-<style>
-.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:40px}
-.sk div{border-top:2px solid var(--dusk);padding-top:18px}.sk h3{font-size:21px;font-weight:500}.sk p{color:var(--mute);font-size:15px;margin:6px 0 0}
-.cred{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:40px}
-.cred div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.cred b{font:500 19px "Inter Tight";display:block}.cred span{color:var(--mute);font-size:14px}
-</style>
-<section class="band alt" id="skills"><div class="wrap">
+<section class="band alt p-skills" id="skills"><div class="wrap">
   <p class="kick">Skills</p>
   <h2>The stack I've shipped on, not just read about.</h2>
-  <div class="sk" id="sk"></div>
-  <div class="cred">
-    <div><b>Palantir Foundry Certification</b><span>2025 · Foundry data engineering</span></div>
-    <div><b>Mentor, Scaler and Springboard</b><span>Guiding learners into data roles</span></div>
-    <div><b>Business cases for executives</b><span>Five-year cost and benefit models for analytics programmes</span></div>
+
+  <div class="p-skills-grid">
+    <div class="p-skills-card"><div class="p-skills-top"><span class="p-skills-ic" data-icon="pipeline"></span><h3>Pipelines and orchestration</h3></div><p>Batch, CDC and event-triggered loads.</p><div class="tags"><span>Airflow 3</span><span>Spark</span><span>Kafka</span><span>SeaTunnel</span><span>Oracle GoldenGate</span><span>Azure Data Factory</span></div></div>
+    <div class="p-skills-card"><div class="p-skills-top"><span class="p-skills-ic" data-icon="database"></span><h3>Lakehouse and serving</h3></div><p>Open table formats and fast query layers.</p><div class="tags"><span>Iceberg</span><span>Nessie</span><span>Kyuubi</span><span>StarRocks</span><span>Elasticsearch</span><span>Object storage</span></div></div>
+    <div class="p-skills-card"><div class="p-skills-top"><span class="p-skills-ic" data-icon="layers"></span><h3>Modelling and quality</h3></div><p>Getting the grain and definitions right.</p><div class="tags"><span>Medallion design</span><span>Source-to-target mapping</span><span>Entity resolution</span><span>SQL check operators</span><span>OpenMetadata</span></div></div>
+    <div class="p-skills-card"><div class="p-skills-top"><span class="p-skills-ic" data-icon="chart"></span><h3>Analytics and data science</h3></div><p>Questions that end in decisions.</p><div class="tags"><span>Segmentation</span><span>Churn models</span><span>A/B testing</span><span>Pricing analytics</span><span>Catchment analysis</span><span>Business cases</span></div></div>
+    <div class="p-skills-card"><div class="p-skills-top"><span class="p-skills-ic" data-icon="brain"></span><h3>Applied AI</h3></div><p>AI on top of governed, masked data.</p><div class="tags"><span>Multi-agent systems</span><span>LLM Q&amp;A</span><span>Qwen NER</span><span>PII masking</span><span>MCP servers</span></div></div>
+    <div class="p-skills-card"><div class="p-skills-top"><span class="p-skills-ic" data-icon="cloud"></span><h3>Platform and languages</h3></div><p>Where it all runs.</p><div class="tags"><span>Python</span><span>SQL</span><span>Kubernetes</span><span>Keycloak</span><span>Apache Ranger</span><span>Azure data platform</span><span>Palantir Foundry</span></div></div>
+  </div>
+
+  <h3 class="p-skills-sub">Where I used it</h3>
+  <p class="p-skills-note">A dot marks a skill group that the work described on this page shows in use at that employer. It is a map of evidence, not a rating.</p>
+  <div class="p-skills-scroll">
+    <table>
+      <caption class="sr">Skill groups by employer, based on the experience and case studies on this page</caption>
+      <thead><tr>
+        <th scope="col" style="text-align:left">Skill group</th>
+        <th scope="col">Presight<span>2025 – now</span></th>
+        <th scope="col">Miral<span>2022 – 2024</span></th>
+        <th scope="col">Tata Steel<span>via Tata IQ</span></th>
+        <th scope="col">Retail<span>Croma, Papa John's</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="p-skills-rowic" data-icon="pipeline"></span>Pipelines and orchestration</th>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Airflow 3, GoldenGate CDC, Kafka</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Supported ADF pipelines</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">IoT sensor pipelines</span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td></tr>
+        <tr><th scope="row"><span class="p-skills-rowic" data-icon="database"></span>Lakehouse and serving</th>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Iceberg, Nessie, Elasticsearch</span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td></tr>
+        <tr><th scope="row"><span class="p-skills-rowic" data-icon="layers"></span>Modelling and quality</th>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">S2T mappings, entity resolution, in-DAG checks</span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td></tr>
+        <tr><th scope="row"><span class="p-skills-rowic" data-icon="chart"></span>Analytics and data science</th>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Segmentation, churn, A/B pricing tests</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Coke quality prediction</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Catchment analysis</span></td></tr>
+        <tr><th scope="row"><span class="p-skills-rowic" data-icon="brain"></span>Applied AI</th>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Data Loom, PII masking, LLM Q&amp;A</span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td>
+          <td><span class="p-skills-no" role="img" aria-label="Not shown"></span></td></tr>
+        <tr><th scope="row"><span class="p-skills-rowic" data-icon="cloud"></span>Platform and languages</th>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Python, SQL, Kubernetes</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Python, SQL, Azure Data Factory</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">Python, SQL</span></td>
+          <td><span class="p-skills-dot" role="img" aria-label="Yes"></span><span class="p-skills-ev">SQL</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="p-skills-sub">Credentials</h3>
+  <div class="p-skills-cred">
+    <div><span class="p-skills-ic" data-icon="check"></span><div><b>Palantir Foundry Certification</b><span>2025 · Foundry data engineering</span></div></div>
+    <div><span class="p-skills-ic" data-icon="users"></span><div><b>Mentor, Scaler and Springboard</b><span>Guiding learners into data roles</span></div></div>
+    <div><span class="p-skills-ic" data-icon="target"></span><div><b>Business cases for executives</b><span>Five-year cost and benefit models for analytics programmes</span></div></div>
   </div>
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:0;margin-top:44px;counter-reset:s}
-.steps div{padding:22px 18px 22px 0;border-top:1px solid var(--line);position:relative}
-.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#1a0f1f;font-weight:700;margin-bottom:14px}
-.steps b{display:block;font:500 19px "Inter Tight"}.steps span{color:var(--mute);font-size:14.5px}
+/* ---------- Case study list ---------- */
+.p-cases .p-cases-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:36px}
+.p-cases .p-cases-chips{display:flex;flex-wrap:wrap;gap:8px}
+.p-cases .p-cases-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.p-cases .p-cases-chip:hover{border-color:var(--rose)}
+.p-cases .p-cases-chip i{font-style:normal;font-size:12.5px;font-weight:600;min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:var(--alt);color:var(--mute)}
+.p-cases .p-cases-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.p-cases .p-cases-chip[aria-pressed=true] i{background:#ffffff26;color:#fff}
+.p-cases .p-cases-chip:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.p-cases .p-cases-count{font-size:14px;color:var(--mute);margin:0}
+.p-cases .p-cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:24px}
+.p-cases .p-cases-card{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.p-cases .p-cases-card[hidden]{display:none}
+.p-cases .p-cases-card:hover{transform:translateY(-3px);border-color:var(--rose);box-shadow:0 10px 30px -18px #1a0f1f55}
+.p-cases .p-cases-card:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.p-cases .p-cases-top{display:flex;align-items:center;gap:12px}
+.p-cases .p-cases-ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--dusk-soft);color:var(--dusk)}
+.p-cases .p-cases-ico svg{width:22px;height:22px}
+.p-cases .p-cases-area{margin:0;font-size:13.5px;line-height:1.3;color:var(--mute)}
+.p-cases .p-cases-area b{display:block;color:var(--rose);font-weight:600}
+.p-cases .p-cases-card h3{font:500 21px/1.22 "Inter Tight",Inter,sans-serif;margin:0}
+.p-cases .p-cases-sum{margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
+.p-cases .p-cases-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.p-cases .p-cases-stats div{background:var(--alt);border-radius:12px;padding:12px 10px}
+.p-cases .p-cases-stats b{display:block;font:600 17px/1.15 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.p-cases .p-cases-stats span{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--mute)}
+.p-cases .p-cases-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;color:var(--mute)}
+.p-cases .p-cases-more{display:inline-flex;align-items:center;gap:6px;color:var(--rose);font-weight:600}
+.p-cases .p-cases-more svg{width:18px;height:18px;transition:transform .2s}
+.p-cases .p-cases-card:hover .p-cases-more svg{transform:translateX(3px)}
+@media(max-width:400px){
+  .p-cases .p-cases-stats{grid-template-columns:1fr}
+  .p-cases .p-cases-stats div{display:flex;align-items:baseline;gap:10px}
+  .p-cases .p-cases-stats b{flex:none;min-width:84px}
+  .p-cases .p-cases-stats span{margin-top:0}
+}
+
+/* ---------- Case study detail (rendered into <main id="detail">) ---------- */
+.p-detail .p-detail-hd{background:var(--alt);padding:44px 0 56px;border-bottom:1px solid var(--line)}
+.p-detail .p-detail-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--mute)}
+.p-detail .p-detail-crumb a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.p-detail .p-detail-crumb a:hover{color:var(--ink)}
+.p-detail .p-detail-tag{display:flex;align-items:center;gap:12px;margin-top:26px}
+.p-detail .p-detail-tag .p-detail-ico{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--dusk-soft);color:var(--dusk)}
+.p-detail .p-detail-tag .p-detail-ico svg{width:24px;height:24px}
+.p-detail .p-detail-tag p{margin:0;font-size:14px;line-height:1.35;color:var(--mute)}
+.p-detail .p-detail-tag p b{display:block;color:var(--rose);font-weight:600}
+.p-detail h1{font:500 clamp(30px,4.6vw,50px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;max-width:24ch;margin:16px 0 0}
+.p-detail h1:focus{outline:none}
+.p-detail .p-detail-sum{font-size:19px;line-height:1.55;color:var(--mute);max-width:62ch;margin:16px 0 0}
+.p-detail .p-detail-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.p-detail .p-detail-meta div{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45}
+.p-detail .p-detail-meta svg{flex:none;width:20px;height:20px;color:var(--dusk);margin-top:2px}
+.p-detail .p-detail-meta span{display:block;font-size:13px;color:var(--mute)}
+.p-detail .p-detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.p-detail .p-detail-stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.p-detail .p-detail-stats b{display:block;font:500 clamp(26px,3.4vw,38px)/1.05 "Inter Tight",Inter,sans-serif;color:var(--rose)}
+.p-detail .p-detail-stats span{display:block;margin-top:8px;color:var(--mute);font-size:15px;line-height:1.4}
+@media(max-width:700px){.p-detail .p-detail-stats{grid-template-columns:1fr}.p-detail .p-detail-stats div{display:flex;align-items:baseline;gap:14px;padding:16px 18px}.p-detail .p-detail-stats b{flex:none;min-width:110px;font-size:26px}.p-detail .p-detail-stats span{margin-top:0}}
+
+.p-detail .p-detail-sec{padding:56px 0 0}
+.p-detail .p-detail-sec h2{font:500 clamp(24px,3vw,32px)/1.15 "Inter Tight",Inter,sans-serif;margin:0 0 18px;max-width:none}
+.p-detail .p-detail-sec .p-detail-note{color:var(--mute);margin:-8px 0 22px;font-size:15.5px;max-width:62ch}
+
+/* problem callout */
+.p-detail .p-detail-problem{display:flex;gap:18px;align-items:flex-start;background:var(--rose-soft);border-radius:18px;padding:24px 26px;max-width:860px}
+.p-detail .p-detail-problem .p-detail-pi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--rose)}
+.p-detail .p-detail-problem .p-detail-pi svg{width:22px;height:22px}
+.p-detail .p-detail-problem h2{font-size:22px;margin:0 0 6px}
+.p-detail .p-detail-problem p{margin:0;font-size:17px;line-height:1.65;max-width:66ch;color:var(--ink)}
+@media(max-width:520px){.p-detail .p-detail-problem{flex-direction:column;gap:12px;padding:20px}}
+
+/* data-flow diagram: vertical by default, horizontal on wide screens */
+.p-detail .p-detail-flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.p-detail .p-detail-flow li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;padding:0 0 34px}
+.p-detail .p-detail-flow li:last-child{padding-bottom:0}
+.p-detail .p-detail-flow .p-detail-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:600 16px/1 Inter,sans-serif;position:relative;z-index:1}
+.p-detail .p-detail-flow li:last-child .p-detail-n{background:var(--rose)}
+.p-detail .p-detail-flow .p-detail-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.p-detail .p-detail-flow .p-detail-box b{display:block;font:600 17px/1.3 "Inter Tight",Inter,sans-serif}
+.p-detail .p-detail-flow .p-detail-box span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:var(--mute)}
+.p-detail .p-detail-flow .p-detail-arr{position:absolute;left:8px;top:44px;bottom:4px;width:24px;display:flex;justify-content:center;color:var(--rose)}
+.p-detail .p-detail-flow .p-detail-arr::before{content:"";position:absolute;top:0;bottom:12px;left:50%;width:2px;margin-left:-1px;background:var(--rose);opacity:.45}
+.p-detail .p-detail-flow .p-detail-arr svg{position:absolute;bottom:0;width:18px;height:18px;transform:rotate(90deg)}
+@media(min-width:900px){
+  .p-detail .p-detail-flow{grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:36px}
+  .p-detail .p-detail-flow li{display:flex;flex-direction:column;gap:14px;padding:0}
+  .p-detail .p-detail-flow .p-detail-box{flex:1}
+  .p-detail .p-detail-flow .p-detail-arr{left:auto;right:-30px;top:10px;bottom:auto;width:24px;height:20px}
+  .p-detail .p-detail-flow .p-detail-arr::before{display:none}
+  .p-detail .p-detail-flow .p-detail-arr svg{position:static;width:22px;height:22px;transform:none}
+  .p-detail .p-detail-flow li::before{content:"";position:absolute;top:19px;left:48px;right:-30px;height:2px;background:var(--rose);opacity:.3}
+  .p-detail .p-detail-flow li:last-child::before{display:none}
+}
+
+/* body: decisions + shipped, with aside */
+.p-detail .p-detail-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+@media(max-width:960px){.p-detail .p-detail-body{grid-template-columns:minmax(0,1fr);gap:0}}
+.p-detail .p-detail-dec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.p-detail .p-detail-dec div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.p-detail .p-detail-dec .p-detail-dn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--rose-soft);color:var(--rose);font:700 15px/1 Inter,sans-serif;margin-bottom:12px}
+.p-detail .p-detail-dec b{display:block;font:600 18px/1.3 "Inter Tight",Inter,sans-serif}
+.p-detail .p-detail-dec p{margin:8px 0 0;color:var(--mute);font-size:15.5px;line-height:1.6}
+.p-detail .p-detail-ship{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:70ch}
+.p-detail .p-detail-ship li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.55}
+.p-detail .p-detail-ship .p-detail-ck{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1f8a5b1a;color:#17734b;margin-top:-1px}
+.p-detail .p-detail-ship .p-detail-ck svg{width:16px;height:16px}
+.p-detail .p-detail-aside{padding-top:56px}
+.p-detail .p-detail-box2{position:sticky;top:90px;background:var(--alt);border:1px solid var(--line);border-radius:18px;padding:22px}
+@media(max-width:960px){.p-detail .p-detail-box2{position:static}}
+.p-detail .p-detail-box2 h2{font:500 19px/1.3 "Inter Tight",Inter,sans-serif;margin:0 0 4px}
+.p-detail .p-detail-box2 .p-detail-k{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.p-detail .p-detail-box2 .tags{margin-top:0}
+.p-detail .p-detail-box2 .tags span{background:var(--card)}
+.p-detail .p-detail-box2 hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.p-detail .p-detail-ctas{display:grid;gap:10px}
+.p-detail .p-detail-ctas .btn{justify-content:center}
+.p-detail .p-detail-ctas svg,.p-detail .p-detail-pn svg{width:18px;height:18px}
+
+/* related + prev/next */
+.p-detail .p-detail-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.p-detail .p-detail-rel a{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.p-detail .p-detail-rel a:hover{border-color:var(--rose);transform:translateY(-2px)}
+.p-detail .p-detail-rel .p-detail-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--dusk-soft);color:var(--dusk)}
+.p-detail .p-detail-rel .p-detail-ico svg{width:20px;height:20px}
+.p-detail .p-detail-rel small{display:block;color:var(--rose);font-size:13px;font-weight:600}
+.p-detail .p-detail-rel strong{display:block;font:500 17px/1.3 "Inter Tight",Inter,sans-serif;margin-top:3px}
+.p-detail .p-detail-rel em{display:block;font-style:normal;color:var(--mute);font-size:13.5px;margin-top:6px}
+.p-detail .p-detail-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:48px 0 88px;padding-top:24px;border-top:1px solid var(--line)}
+.p-detail .p-detail-pn a{display:block;color:var(--ink);text-decoration:none;padding:6px 0}
+.p-detail .p-detail-pn a span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--mute)}
+.p-detail .p-detail-pn a strong{display:block;font:500 17px/1.3 "Inter Tight",Inter,sans-serif;margin-top:4px}
+.p-detail .p-detail-pn a:hover strong{color:var(--rose)}
+.p-detail .p-detail-pn .p-detail-next{text-align:right;grid-column:2}
+.p-detail .p-detail-pn .p-detail-next span{justify-content:flex-end}
+@media(max-width:560px){.p-detail .p-detail-pn{grid-template-columns:1fr}.p-detail .p-detail-pn .p-detail-next{grid-column:1;text-align:left}}
+.p-detail a:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:8px}
 </style>
-<section class="band" id="approach"><div class="wrap">
+
+<section class="band alt p-cases" id="case-studies"><div class="wrap">
+  <p class="kick">Case studies</p>
+  <h2>Production work, with the decisions left in.</h2>
+  <p class="lead">Each write-up follows the same shape: the problem, how the data flows, the calls I made and what shipped. Work from current and confidential engagements is generalised; no client data or internal names.</p>
+  <div class="p-cases-bar">
+    <div class="p-cases-chips" id="cs-filters" role="group" aria-label="Filter case studies by area"></div>
+    <p class="p-cases-count" id="cs-count" aria-live="polite"></p>
+  </div>
+  <div class="p-cases-grid" id="cs-cards"></div>
+</div></section>
+
+<style>
+/* ---------- Roles ---------- */
+.p-roles .p-roles-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.p-roles .p-roles-tab{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px/1 Inter,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.p-roles .p-roles-tab svg{width:18px;height:18px;flex:none;color:var(--dusk)}
+.p-roles .p-roles-tab:hover{border-color:var(--dusk)}
+.p-roles .p-roles-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--onDark)}
+.p-roles .p-roles-tab[aria-selected="true"] svg{color:var(--rose-soft)}
+.p-roles .p-roles-tab:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.p-roles .p-roles-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px}
+.p-roles .p-roles-panel:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.p-roles .p-roles-for{margin:0;color:var(--mute);font-size:15px}
+.p-roles .p-roles-h{font:500 clamp(24px,3vw,32px)/1.2 "Inter Tight",sans-serif;margin:8px 0 12px;max-width:26ch;color:var(--ink)}
+.p-roles .p-roles-p{margin:0;color:var(--mute);max-width:60ch}
+.p-roles .p-roles-sub{font:600 15px/1.3 Inter,sans-serif;color:var(--ink);margin:26px 0 10px}
+.p-roles .p-roles-proof{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.p-roles .p-roles-proof li{display:flex;gap:12px;align-items:flex-start;max-width:60ch}
+.p-roles .p-roles-proof .p-roles-ck{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--rose-soft);color:var(--rose);margin-top:1px}
+.p-roles .p-roles-proof .p-roles-ck svg{width:16px;height:16px}
+.p-roles .p-roles-alts{display:flex;flex-wrap:wrap;gap:8px}
+.p-roles .p-roles-alts span{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--dusk-soft);color:var(--ink);font-size:14px}
+.p-roles .p-roles-cta{margin-top:26px}
+.p-roles .p-roles-ev{background:var(--alt);border-radius:18px;padding:24px;align-self:start}
+.p-roles .p-roles-ev .p-roles-sub{margin-top:0}
+.p-roles .p-roles-ev p.p-roles-evnote{margin:0 0 12px;color:var(--mute);font-size:14px}
+.p-roles .p-roles-evlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.p-roles .p-roles-evlist a{display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.p-roles .p-roles-evlist a:hover{border-color:var(--rose);transform:translateX(2px)}
+.p-roles .p-roles-evlist a:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.p-roles .p-roles-evic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--dusk-soft);color:var(--dusk)}
+.p-roles .p-roles-evic svg{width:20px;height:20px}
+.p-roles .p-roles-evt{min-width:0;flex:1}
+.p-roles .p-roles-evt b{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+.p-roles .p-roles-evt span{display:block;color:var(--mute);font-size:13.5px;margin-top:3px}
+.p-roles .p-roles-arr{flex:none;color:var(--rose)}
+.p-roles .p-roles-arr svg{width:18px;height:18px}
+@media(max-width:860px){.p-roles .p-roles-panel{grid-template-columns:minmax(0,1fr);padding:22px;gap:28px}.p-roles .p-roles-ev{padding:18px}}
+@media(max-width:480px){.p-roles .p-roles-tab{padding:0 14px;font-size:14px}}
+
+/* ---------- Approach ---------- */
+.p-approach .p-approach-steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;position:relative}
+.p-approach .p-approach-steps::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:31px;height:2px;background:linear-gradient(90deg,var(--bronze),var(--silver) 50%,var(--gold));z-index:0}
+.p-approach .p-approach-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.p-approach .p-approach-node{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--card);border:2px solid var(--line);color:var(--ink);box-shadow:0 0 0 6px var(--bg)}
+.p-approach .p-approach-node svg{width:24px;height:24px}
+.p-approach .p-approach-n{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;font:700 12px/1 Inter,sans-serif}
+.p-approach .p-approach-step[data-tier="bronze"] .p-approach-node{border-color:var(--bronze);color:var(--bronze)}
+.p-approach .p-approach-step[data-tier="silver"] .p-approach-node{border-color:var(--silver);color:var(--silver)}
+.p-approach .p-approach-step[data-tier="gold"] .p-approach-node{border-color:var(--gold);color:var(--gold)}
+.p-approach .p-approach-body{margin-top:18px}
+.p-approach .p-approach-body b{display:block;font:500 19px/1.25 "Inter Tight",sans-serif;color:var(--ink)}
+.p-approach .p-approach-body span{display:block;margin-top:6px;color:var(--mute);font-size:14.5px;line-height:1.55}
+.p-approach .p-approach-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:36px;color:var(--mute);font-size:14px}
+.p-approach .p-approach-key span{display:inline-flex;align-items:center;gap:8px}
+.p-approach .p-approach-key i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
+@media(max-width:900px){
+  .p-approach .p-approach-steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .p-approach .p-approach-steps::before{left:31px;right:auto;top:32px;bottom:32px;width:2px;height:auto;background:linear-gradient(180deg,var(--bronze),var(--silver) 50%,var(--gold))}
+  .p-approach .p-approach-step{flex-direction:row;align-items:flex-start;text-align:left;gap:18px;padding-bottom:28px}
+  .p-approach .p-approach-step:last-child{padding-bottom:0}
+  .p-approach .p-approach-node{flex:none}
+  .p-approach .p-approach-body{margin-top:6px;min-width:0}
+  .p-approach .p-approach-body span{max-width:56ch}
+}
+
+/* ---------- Closing CTA ---------- */
+.p-cta .p-cta-in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
+.p-cta .p-cta-lab{margin:0 0 12px;color:var(--rose-soft);font-weight:600;font-size:15px}
+.p-cta h2{color:var(--onDark);max-width:20ch;margin:0;font-size:clamp(30px,4.6vw,48px)}
+.p-cta .p-cta-p{color:var(--onDarkMute);max-width:60ch;margin:18px 0 0;font-size:18px}
+.p-cta .p-cta-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.p-cta .p-cta-btns .btn{border-color:rgba(255,255,255,.35);color:var(--onDark)}
+.p-cta .p-cta-btns .btn.p{background:var(--rose);border-color:var(--rose);color:#fff}
+.p-cta .p-cta-btns .btn svg{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+.p-cta .p-cta-facts{list-style:none;margin:0;padding:24px;display:grid;gap:16px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:var(--plum2)}
+.p-cta .p-cta-facts li{display:flex;gap:14px;align-items:flex-start;color:var(--onDark);font-size:15.5px}
+.p-cta .p-cta-facts li span{display:block;color:var(--onDarkMute);font-size:14px}
+.p-cta .p-cta-fic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--rose-soft)}
+.p-cta .p-cta-fic svg{width:20px;height:20px}
+@media(max-width:860px){.p-cta .p-cta-in{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Footer ---------- */
+.p-foot{border-top:1px solid var(--line);padding:52px 0 40px;color:var(--mute);font-size:14.5px;background:var(--bg)}
+.p-foot .p-foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+.p-foot b{display:block;color:var(--ink);margin-bottom:10px;font-weight:600}
+.p-foot p{margin:0;max-width:44ch}
+.p-foot .p-foot-small{margin-top:10px;font-size:13px}
+.p-foot ul{list-style:none;margin:0;padding:0}
+.p-foot a{display:inline-block;padding:4px 0;color:var(--mute);text-decoration:none}
+.p-foot a:hover{color:var(--ink);text-decoration:underline}
+.p-foot a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.p-foot .p-foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:700px){.p-foot .p-foot-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+
+<section class="band p-roles" id="roles" aria-labelledby="p-roles-title"><div class="wrap">
+  <p class="kick">Roles</p>
+  <h2 id="p-roles-title">Where I fit on your team.</h2>
+  <p class="lead">Pick the role you are hiring for. Each one links to the case studies that back it up.</p>
+  <div class="p-roles-tabs" role="tablist" aria-label="Roles I fit" id="p-roles-tabs"></div>
+  <div class="p-roles-panel" role="tabpanel" id="p-roles-panel" tabindex="0"></div>
+</div></section>
+
+<section class="band alt p-approach" id="approach" aria-labelledby="p-approach-title"><div class="wrap">
   <p class="kick">Approach</p>
-  <h2>How a new source becomes something people use.</h2>
-  <div class="steps">
-    <div><b>Map the sources</b><span>Sit with owners, list every feed, its grain and its quirks.</span></div>
-    <div><b>Write the mapping</b><span>Source-to-target logic the engineering team can build from.</span></div>
-    <div><b>Land bronze</b><span>Ingest as-is, replayable, with CDC or events where it matters.</span></div>
-    <div><b>Conform silver</b><span>Cleanse, standardise codes, prune columns, deduplicate.</span></div>
-    <div><b>Model gold</b><span>Entities, profiles and KPIs at a grain the business agrees on.</span></div>
-    <div><b>Serve and check</b><span>Indexes, dashboards and AI on top, with quality checks in every DAG.</span></div>
+  <h2 id="p-approach-title">How a new source becomes something people use.</h2>
+  <p class="lead">Six steps, from first conversation with the data owners to something people search, report on and build AI on.</p>
+  <ol class="p-approach-steps" id="p-approach-steps">
+    <li class="p-approach-step" data-icon="map"><div class="p-approach-node" aria-hidden="true"><span class="p-approach-ic"></span><span class="p-approach-n">1</span></div><div class="p-approach-body"><b>Map the sources</b><span>Sit with owners, list every feed, its grain and its quirks.</span></div></li>
+    <li class="p-approach-step" data-icon="code"><div class="p-approach-node" aria-hidden="true"><span class="p-approach-ic"></span><span class="p-approach-n">2</span></div><div class="p-approach-body"><b>Write the mapping</b><span>Source-to-target logic the engineering team can build from.</span></div></li>
+    <li class="p-approach-step" data-icon="database" data-tier="bronze"><div class="p-approach-node" aria-hidden="true"><span class="p-approach-ic"></span><span class="p-approach-n">3</span></div><div class="p-approach-body"><b>Land bronze</b><span>Ingest as-is, replayable, with CDC or events where it matters.</span></div></li>
+    <li class="p-approach-step" data-icon="layers" data-tier="silver"><div class="p-approach-node" aria-hidden="true"><span class="p-approach-ic"></span><span class="p-approach-n">4</span></div><div class="p-approach-body"><b>Conform silver</b><span>Cleanse, standardise codes, prune columns, deduplicate.</span></div></li>
+    <li class="p-approach-step" data-icon="target" data-tier="gold"><div class="p-approach-node" aria-hidden="true"><span class="p-approach-ic"></span><span class="p-approach-n">5</span></div><div class="p-approach-body"><b>Model gold</b><span>Entities, profiles and KPIs at a grain the business agrees on.</span></div></li>
+    <li class="p-approach-step" data-icon="check"><div class="p-approach-node" aria-hidden="true"><span class="p-approach-ic"></span><span class="p-approach-n">6</span></div><div class="p-approach-body"><b>Serve and check</b><span>Indexes, dashboards and AI on top, with quality checks in every DAG.</span></div></li>
+  </ol>
+  <div class="p-approach-key" aria-hidden="true">
+    <span style="color:var(--bronze)"><i></i>Bronze: raw, as landed</span>
+    <span style="color:var(--silver)"><i></i>Silver: cleansed and conformed</span>
+    <span style="color:var(--gold)"><i></i>Gold: modelled for use</span>
   </div>
 </div></section>
 
-<style>
-.close{padding:96px 0;background:var(--rose);color:#1a0f1f}
-.close h2{color:#1a0f1f;max-width:20ch;font-size:clamp(32px,5vw,52px)}.close p{max-width:60ch;font-size:17px}
-.close .btn{border-color:#1a0f1f;color:#1a0f1f}.close .btn.p{background:#1a0f1f;color:var(--rose)}
-</style>
-<section class="close"><div class="wrap">
-  <p style="font-weight:600;margin:0 0 12px">Next step</p>
-  <h2>Have messy data and a decision waiting on it?</h2>
-  <p>I'm based in Abu Dhabi and open to data engineering, analytics engineering and data modelling roles across the UAE, or abroad with sponsorship.</p>
-  <div class="cta"><a class="btn p li" href="https://www.linkedin.com/in/arbab-ejazi/">Message me on LinkedIn</a><a class="btn" href="#case-studies">Back to case studies</a></div>
+<section class="band dark p-cta" id="contact" aria-labelledby="p-cta-title"><div class="wrap p-cta-in">
+  <div>
+    <p class="p-cta-lab">Next step</p>
+    <h2 id="p-cta-title">Have messy data and a decision waiting on it?</h2>
+    <p class="p-cta-p">I'm based in Abu Dhabi and open to data engineering, analytics engineering and data modelling roles across the UAE, or abroad with sponsorship.</p>
+    <div class="p-cta-btns">
+      <a class="btn p li" href="https://www.linkedin.com/in/arbab-ejazi/" rel="noopener"><span class="p-cta-li" aria-hidden="true"></span>Message me on LinkedIn</a>
+      <a class="btn" href="#case-studies">Back to case studies</a>
+    </div>
+  </div>
+  <ul class="p-cta-facts">
+    <li data-icon="map"><span class="p-cta-fic" aria-hidden="true"></span><div>Abu Dhabi, UAE<span>GMT+4</span></div></li>
+    <li data-icon="target"><span class="p-cta-fic" aria-hidden="true"></span><div>Open to new roles<span>Data engineering, analytics engineering, data modelling</span></div></li>
+    <li data-icon="cloud"><span class="p-cta-fic" aria-hidden="true"></span><div>UAE or abroad<span>Abroad with sponsorship</span></div></li>
+  </ul>
 </div></section>
+
+
 </main>
-
-<style>
-#detail{display:none}
-.dh{padding:56px 0 48px;background:radial-gradient(800px 420px at 90% 0,#3a1f3f 0,transparent 70%)}
-.crumb{font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
-.dh h1{font-size:clamp(32px,5vw,54px);font-weight:300;max-width:22ch;margin-top:14px}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
-.meta span{display:block;font-size:13px;color:var(--mute)}
-.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.big div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.big b{display:block;font:300 clamp(24px,3.4vw,36px)/1.05 "Inter Tight";color:var(--rose)}.big span{color:var(--mute);font-size:14px}
-@media(max-width:700px){.big{grid-template-columns:1fr}}
-.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding:56px 0 80px}
-.body h2{font-size:clamp(24px,3vw,32px);margin:44px 0 14px}.body h2:first-child{margin-top:0}.body p,.body li{color:#e8e0ee;max-width:70ch}
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:18px 0}
-.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;flex:1 1 150px}.flow div b{display:block;color:var(--rose);font-size:13px;font-weight:600}
-.dec{display:grid;gap:12px}.dec div{border-left:3px solid var(--rose);padding:4px 0 4px 16px}.dec b{display:block}
-aside .box{position:sticky;top:90px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
-@media(max-width:900px){.body{grid-template-columns:1fr}aside .box{position:static}}
-</style>
 <main id="detail"></main>
-
-<style>
-footer{border-top:1px solid var(--line);padding:48px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-footer b{color:var(--ink);display:block;margin-bottom:8px}footer a{color:var(--mute);display:block;padding:3px 0;text-decoration:none}footer a:hover{color:var(--ink)}
-@media(max-width:700px){footer .wrap{grid-template-columns:1fr}}
-</style>
-<footer><div class="wrap">
-  <div><b>Arbab · Data engineering and analytics</b>Abu Dhabi, UAE. Open to new roles.<br><span style="font-size:13px">Work is described from delivered projects; confidential client details are generalised.</span></div>
-  <div><b>Proof</b><a href="#case-studies">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills and credentials</a></div>
-  <div><b>Connect</b><a class="li" href="https://www.linkedin.com/in/arbab-ejazi/">LinkedIn</a><a href="#roles">Roles I fit</a><a href="#approach">How I work</a></div>
+<footer class="p-foot"><div class="wrap">
+  <div class="p-foot-grid">
+    <div><b>Arbab · Data engineering and analytics</b><p>Abu Dhabi, UAE. Open to new roles.</p><p class="p-foot-small">Work is described from delivered projects; confidential client details are generalised.</p></div>
+    <nav aria-label="Proof"><b>Proof</b><ul><li><a href="#case-studies">Case studies</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills and credentials</a></li></ul></nav>
+    <nav aria-label="Connect"><b>Connect</b><ul><li><a class="li" href="https://www.linkedin.com/in/arbab-ejazi/" rel="noopener">LinkedIn</a></li><li><a href="#roles">Roles I fit</a></li><li><a href="#approach">How I work</a></li><li><a href="#top">Back to top</a></li></ul></nav>
+  </div>
+  <p class="p-foot-bottom">Arbab · linkedin.com/in/arbab-ejazi</p>
 </div></footer>
 
 <script>
+const LINKEDIN='https://www.linkedin.com/in/arbab-ejazi/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{
 {
-const LINKEDIN = 'https://www.linkedin.com/in/arbab-ejazi/'; // replace with your profile URL
-document.querySelectorAll('a.li').forEach(a => a.href = LINKEDIN);
+  /* ---------- Shared icon set (24x24 stroke icons) ---------- */
+  const PATHS = {
+    pipeline: '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H14a3 3 0 0 1 3 3v6.5"/><path d="M5 8.5V15a3 3 0 0 0 3 3h8.5"/>',
+    database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    brain: '<path d="M9.5 4A3 3 0 0 0 6.5 7a3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 5.5 1.5V5.5A2 2 0 0 0 9.5 4z"/><path d="M14.5 4A3 3 0 0 1 17.5 7a3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-5.5 1.5"/><path d="M12 5.5A2 2 0 0 1 14.5 4"/>',
+    chart: '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+    factory: '<path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M7 17.5h2M11.5 17.5h2M16 17.5h2"/>',
+    store: '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9"/><path d="M5 11.5V20h14v-8.5"/><path d="M10 20v-5h4v5"/>',
+    ticket: '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7.5v1.5M14 11.25v1.5M14 15v1.5"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5a3 3 0 0 1 6 0V17"/>',
+    map: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+    cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9.5z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    /* extras */
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-2.5 5 2.5-1.5-7"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'
+  };
+  window.ICON = (name, size) => {
+    const p = PATHS[name];
+    if (!p) return '';
+    const s = size || 22;
+    return `<svg class="ico ico-${name}" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+  };
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  /* Fill icon placeholders in this part */
+  document.querySelectorAll('.p-nav [data-icon], .p-hero [data-icon]').forEach(el => {
+    el.innerHTML = window.ICON(el.dataset.icon);
+    el.setAttribute('aria-hidden', 'true');
+  });
 
-const jobs = [
-  {when:'May 2025 – Present', where:'Abu Dhabi', role:'Data Engineering Manager · Full Stack Data Engineer', org:'Presight, a G42 company', pts:['Built medallion pipelines (bronze, silver, gold) and an Elasticsearch layer behind search dashboards on national-scale government data','Modelled person and vehicle entities across five to six sources, with deduplication and an agreed grain','Wrote source-to-target mappings, data models and KPIs for new datasets; Airflow 3 DAGs with in-pipeline quality checks','Built Data Loom, a multi-agent AI data analyst with hybrid PII masking']},
-  {when:'Jan 2025 – May 2025', where:'India', role:'Retail analytics', org:"Papa John's India", pts:['Store performance, marketing and own-label item reporting','Catchment analysis to choose where the next store should open']},
-  {when:'Mar 2022 – Oct 2024', where:'Abu Dhabi', role:'Data Analytics Manager', org:'Miral (Yas Island destinations)', pts:['Delivered 10+ use cases in the NOOR programme: pass segmentation, churn retention, cross-sell bundles and next best action','Store-level pricing analytics and A/B tests with Bain across Ferrari World, Warner Bros. World, Yas Waterworld and SeaWorld','Built business cases and five-year cost and benefit models for executives; supported ADF pipelines and finance reconciliation']},
-  {when:'2018 – 2021', where:'India', role:'Data Analyst → Data Scientist', org:'Tata IQ (Croma, Tata Steel)', pts:['Croma: weekly cashback, article growth, loyalty and monthly pin-code catchment reports','Tata Steel: IoT sensor pipelines and predictive models for blast furnace coke quality']},
-  {when:'Since Sep 2016', where:'India', role:'Analytics and data science', org:'Tredence Analytics · Evalueserve', pts:['Data analyst at Tredence; maintained a production pricing analytics model at Evalueserve']}
-];
-document.getElementById('tl').innerHTML = jobs.map(j => `<li><div class="when"><b>${j.when}</b>${j.where}</div><div><h3>${j.role}</h3><p class="org">${j.org}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></li>`).join('');
+  /* Keep LinkedIn links pointing at the single source of truth */
+  document.querySelectorAll('.p-nav a[href*="linkedin.com"], .p-hero a[href*="linkedin.com"]').forEach(a => { a.href = LINKEDIN; });
 
-const cs = [
- {id:'medallion', cat:'Government data platform', title:'Medallion lakehouse and search layer for national-scale government data',
+  /* ---------- Mobile menu ---------- */
+  const nav = document.querySelector('.p-nav');
+  const btn = nav && nav.querySelector('.pn-menu');
+  const drop = nav && nav.querySelector('.pn-drop');
+  if (btn && drop) {
+    const setOpen = open => {
+      btn.setAttribute('aria-expanded', String(open));
+      drop.classList.toggle('open', open);
+    };
+    btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+    drop.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+    });
+    document.addEventListener('click', e => {
+      if (btn.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target)) setOpen(false);
+    });
+    window.matchMedia('(min-width: 941px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  }
+
+  /* ---------- Highlight the section in view ---------- */
+  const ids = ['experience', 'case-studies', 'roles', 'skills', 'approach', 'contact'];
+  const links = nav ? [...nav.querySelectorAll('.pn-links a')] : [];
+  const mark = id => links.forEach(a => {
+    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+  if ('IntersectionObserver' in window && links.length) {
+    const seen = new Map();
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => seen.set(en.target.id, en.isIntersecting ? en.boundingClientRect.top : null));
+      let best = null, bestTop = Infinity;
+      seen.forEach((top, id) => { if (top !== null && Math.abs(top) < bestTop) { bestTop = Math.abs(top); best = id; } });
+      mark(best);
+    }, { rootMargin: '-80px 0px -55% 0px' });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    const top = document.getElementById('top');
+    if (top) new IntersectionObserver(es => { if (es[0].isIntersecting) mark(null); }, { rootMargin: '-80px 0px -60% 0px' }).observe(top);
+  }
+}
+
+}catch(e){console.error("10-hero.js",e)}
+try{
+{
+/* Part 30: case studies data (window.CS), cards with filters, detail view and hash router. */
+const LI = (typeof LINKEDIN !== 'undefined' && LINKEDIN) ? LINKEDIN : 'https://www.linkedin.com/in/arbab-ejazi/';
+const E = (typeof esc === 'function') ? esc : s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = n => (window.ICON ? window.ICON(n) : '');
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ARROW = svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const BACK = svg('<path d="M19 12H5M11 6l-6 6 6 6"/>');
+const CHECK = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+const icoOr = (n, fb) => I(n) || fb;
+
+window.CS = [
+ {id:'medallion', area:'Data platform', icon:'layers', cat:'Government data platform', title:'Medallion lakehouse and search layer for national-scale government data',
   sum:'Raw agency feeds turned into cleansed, joined, searchable entities behind an investigator-style search dashboard.',
   m:[['3 layers','bronze, silver and gold'],['Search','Elasticsearch index layer on gold'],['S2T','mappings owned end to end']],
   ctx:'Presight (G42) · 2025 – Present', role:'Data modeller and lead on mappings', stack:['Spark','Iceberg','Nessie','Kyuubi','StarRocks','Airflow','Elasticsearch','SeaTunnel','Kubernetes'],
@@ -252,7 +1052,7 @@ const cs = [
   flow:[['Bronze','land every feed as-is'],['Silver','cleanse, standardise codes, prune columns'],['Gold','joins and business logic into entities'],['Index','Elasticsearch documents per entity'],['Serve','search dashboard and profiles']],
   dec:[['Mappings before code','I wrote source-to-target mappings and logic first, so the engineering team built from a spec rather than from guesses.'],['Standardise once, in silver','Shared codes such as emirate codes are standardised in one layer, so every gold table agrees.'],['Index from gold, not raw','The search layer reads modelled entities, so what users find matches what reports count.']],
   ship:['A repeatable bronze → silver → gold pattern for each newly arrived dataset','Person profiles and indexes for major venue and transport datasets','Data models, KPIs and pipelines for synthetic test datasets (students, institutes, licences)']},
- {id:'entity', cat:'Entity resolution', title:'One vehicle profile from five to six government sources',
+ {id:'entity', area:'Data platform', icon:'database', cat:'Entity resolution', title:'One vehicle profile from five to six government sources',
   sum:'Registration, enforcement and insurance records merged into a single, deduplicated vehicle entity.',
   m:[['5–6','source systems merged'],['Chassis','chosen as the entity grain'],['Dedup','across overlapping feeds']],
   ctx:'Presight (G42) · 2025 – Present', role:'Data modeller', stack:['Spark','SQL','Iceberg','Elasticsearch','Python'],
@@ -260,7 +1060,7 @@ const cs = [
   flow:[['Sources','5–6 registration, enforcement and insurance feeds'],['Standardise','plates, emirate codes, formats'],['Match','link records to one chassis'],['Deduplicate','resolve conflicts and overlaps'],['Profile','one indexed vehicle record']],
   dec:[['Chassis as the grain','A vehicle is its chassis; the plate is an attribute that can move, modelled as its own multi-part entity.'],['Standardise before matching','Code and format clean-up in silver made matching simpler and explainable.'],['Keep lineage per field','Each profile field points back to the source it came from, so users can check it.']],
   ship:['A single vehicle profile and index used by the search dashboard','A reusable matching and deduplication pattern for other entities']},
- {id:'dataloom', cat:'Applied AI', title:'Data Loom: a multi-agent AI data analyst with PII masking',
+ {id:'dataloom', area:'AI', icon:'brain', cat:'Applied AI', title:'Data Loom: a multi-agent AI data analyst with PII masking',
   sum:'Drop in any file; it reads, profiles, masks personal data, writes documentation and answers questions about it.',
   m:[['4+','formats: PDF, CSV, XML, JSON'],['Hybrid','regex plus Qwen NER for PII'],['Q&A','chat with the data via an LLM']],
   ctx:'Presight (G42) · 2025 – 2026', role:'Builder', stack:['Python','Multi-agent orchestration','Qwen (NER)','Regex rules','LLM Q&A'],
@@ -268,7 +1068,7 @@ const cs = [
   flow:[['Read','any file format'],['Profile','types, nulls, distributions'],['Mask PII','regex rules, then Qwen NER'],['Document','high-level data docs'],['Ask','LLM answers over the data']],
   dec:[['Regex first, model second','Structured identifiers are caught cheaply and exactly by rules; the NER model handles names and free text that rules miss.'],['Separate agents per job','Reading, profiling, masking and documenting are separate agents, so each can be tested and improved alone.'],['Mask before chat','The LLM only sees masked data, so the Q&A step never exposes personal fields.']],
   ship:['A working AI analyst covering file reading, profiling, PII masking, documentation and Q&A']},
- {id:'lakehouse', cat:'Data engineering', title:'Pipeline engineering on an open lakehouse with Airflow 3',
+ {id:'lakehouse', area:'Data platform', icon:'pipeline', cat:'Data engineering', title:'Pipeline engineering on an open lakehouse with Airflow 3',
   sum:'YAML-authored DAGs, CDC and event-triggered loads, with data quality checks built into each pipeline.',
   m:[['Airflow 3','YAML-authored DAGs'],['In-DAG DQ','table and column checks'],['CDC + Kafka','GoldenGate and event triggers']],
   ctx:'Presight (G42) · 2025 – Present', role:'Data engineer', stack:['Airflow 3','Spark','Iceberg','Nessie','Kyuubi','Kafka','Oracle GoldenGate','Python','OBS SDK'],
@@ -276,7 +1076,7 @@ const cs = [
   flow:[['Ingest','GoldenGate CDC and Kafka producers'],['Trigger','asset-triggered, not polled'],['Transform','Spark operators incl. encryption and encoding'],['Check','SQLTableCheck and SQLColumnCheck'],['Monitor','pipeline monitoring test matrix']],
   dec:[['DAGs as YAML','Declarative DAGs are easier to review and generate than hand-written Python.'],['Quality checks inside the DAG','A failed check stops the run, so bad data never lands downstream.'],['Event-triggered instead of streaming','Kafka-triggered asset pipelines gave near-real-time loads without running a streaming engine.']],
   ship:['Kafka producer pipelines for real-time telemetry','Tested transformation and cipher operators on Spark, Nessie, Iceberg and Kyuubi','A test case matrix for the pipeline monitoring UI']},
- {id:'noor', cat:'Entertainment and leisure', title:'Annual pass segmentation, retention and next best action',
+ {id:'noor', area:'Analytics', icon:'users', cat:'Entertainment and leisure', title:'Annual pass segmentation, retention and next best action',
   sum:'A programme of 10+ analytics use cases that moved from models into the guest app and marketing emails.',
   m:[['10+','use cases delivered'],['5-year','cost and benefit model'],['Live','next best action in guest channels']],
   ctx:'Miral · NOOR programme · 2022 – 2024', role:'Data Analytics Manager, with consultants', stack:['Python','SQL','Azure Data Factory','Segmentation','Churn modelling','Recommendation'],
@@ -284,7 +1084,7 @@ const cs = [
   flow:[['Segment','high value, saver and more'],['Predict','smart retention churn model'],['Recommend','cross-sell and bundles'],['Act','next best action'],['Deliver','guest concierge app and emailers']],
   dec:[['Business case first','I built the retention business case and five-year cost and benefit estimates before scaling, so executives funded the right use cases.'],['Ship into channels','Recommendations went into the concierge app and emailers, not a slide.'],['Look outward too','Competitor analysis across parks in Saudi Arabia and the UAE framed the pricing of passes and bundles.']],
   ship:['Pass segmentation, churn retention, cross-sell and next best action models','Integration with the guest concierge app and marketing emailers']},
- {id:'pricing', cat:'Pricing analytics', title:'Store-level pricing and A/B testing across four theme parks',
+ {id:'pricing', area:'Analytics', icon:'chart', cat:'Pricing analytics', title:'Store-level pricing and A/B testing across four theme parks',
   sum:'With Bain, measured which products and price points worked at each store, and tested changes before rolling them out.',
   m:[['4','theme parks covered'],['Store-level','price and product view'],['A/B','tests on revenue uplift']],
   ctx:'Miral, with Bain · 2022 – 2024', role:'Analytics lead', stack:['SQL','Python','Experiment design','Retail analytics'],
@@ -292,7 +1092,7 @@ const cs = [
   flow:[['Baseline','store and product performance'],['Hypothesis','price and range changes'],['Test','A/B by store'],['Measure','revenue uplift'],['Roll out','winners only']],
   dec:[['Store, not park','Analysing at store level showed winners and losers that park averages hid.'],['Test before rollout','Changes went live only after an A/B result.']],
   ship:['A store-level pricing view and an A/B testing routine across four parks']},
- {id:'steel', cat:'Industrial IoT', title:'Blast furnace sensor pipelines and coke quality prediction',
+ {id:'steel', area:'Industry', icon:'factory', cat:'Industrial IoT', title:'Blast furnace sensor pipelines and coke quality prediction',
   sum:'Sensor data from the furnace into models that predicted coke strength and quality.',
   m:[['IoT','furnace sensor pipelines'],['CSR','coke strength prediction'],['Process','coal and coke quality']],
   ctx:'Tata IQ for Tata Steel · 2018 – 2021', role:'Data scientist', stack:['Python','SQL','Time series','Regression'],
@@ -300,7 +1100,7 @@ const cs = [
   flow:[['Sensors','furnace and process readings'],['Pipeline','clean, align by time'],['Features','process and material inputs'],['Model','predict CSR and strength loss'],['Use','early warning for operators']],
   dec:[['Align on process time','Sensor and lab data were joined on when material went through the process, not when it was logged.']],
   ship:['Sensor ingestion pipelines and predictive models for coke quality']},
- {id:'retail', cat:'Retail analytics', title:'Retail reporting and catchment analysis for store growth',
+ {id:'retail', area:'Analytics', icon:'store', cat:'Retail analytics', title:'Retail reporting and catchment analysis for store growth',
   sum:'Weekly and monthly reporting for a national electronics chain, and catchment work to choose the next store site.',
   m:[['Weekly','cashback, growth and loyalty'],['Pin code','level catchment'],['Next store','site selection']],
   ctx:"Tata IQ (Croma) · Papa John's India", role:'Analyst', stack:['SQL','Excel','BI reporting','Geo analysis'],
@@ -309,63 +1109,309 @@ const cs = [
   dec:[['Same numbers every week','Fixed definitions for growth and loyalty so trends could be compared over time.']],
   ship:["Croma cashback, article growth, loyalty and catchment reports","Papa John's store performance, marketing and own-label reports and a next-store catchment study"]}
 ];
+const CSL = window.CS;
+const byId = Object.fromEntries(CSL.map(c => [c.id, c]));
+const AREAS = ['All', 'Data platform', 'AI', 'Analytics', 'Industry'];
+const HOME_TITLE = 'Arbab · Data engineering portfolio';
 
-document.getElementById('cards').innerHTML = cs.map(c => `<a class="card" href="#cs-${c.id}"><p class="cat">${c.cat}</p><h3>${c.title}</h3><p class="s">${c.sum}</p><div class="mets">${c.m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="ctx">${c.ctx}</p></a>`).join('');
+/* ---------- Cards + filters ---------- */
+const cardsEl = document.getElementById('cs-cards');
+const chipsEl = document.getElementById('cs-filters');
+const countEl = document.getElementById('cs-count');
 
-const roles = [
- {k:'Data Engineer', h:'Pipelines that land, conform and serve data at government scale.', p:'Hands-on with Spark, Iceberg, Nessie, Kyuubi and Airflow 3, plus earlier Azure Data Factory work.', pts:['Medallion pipelines from raw feeds to search indexes','CDC with Oracle GoldenGate and Kafka-triggered loads','Quality checks inside every DAG'], alt:'Senior Data Engineer · Lead Data Engineer · Head of Data Engineering', ev:['medallion','lakehouse','entity']},
- {k:'Analytics Engineer', h:'Models and KPIs the business can trust and reuse.', p:'I sit between engineering and the business: mappings, models, metrics and the definitions behind them.', pts:['Source-to-target mappings and gold-layer models','KPI design for new datasets','Consistent metric definitions over time'], alt:'Analytics Engineer · Lead Analytics Engineer', ev:['medallion','entity','retail']},
- {k:'Data & BI Analyst', h:'From a question to a decision, with the numbers to back it.', p:'Segmentation, churn, pricing and A/B tests, and reporting that runs every week.', pts:['10+ use cases on the NOOR programme','A/B tested pricing across four parks','Executive business cases and five-year models'], alt:'Lead Data Analyst · Customer Insights Lead · Business Insight Analyst', ev:['noor','pricing','retail']},
- {k:'Data Modeller', h:'Getting the grain right before anything gets built.', p:'Entity design, IDs, standardisation and column pruning for newly arrived datasets.', pts:['Chassis-grain vehicle entity across five to six sources','Person and venue profiles','ID design and code standardisation'], alt:'Data Modeler · Data Architect', ev:['entity','medallion','lakehouse']},
- {k:'Foundry & AI data', h:'Ontology-style thinking and AI on top of governed data.', p:'Palantir Foundry certified (2025), with an AI data analyst and pipeline assistant work behind me.', pts:['Multi-agent AI analyst with PII masking','Entity and profile modelling','Quality and assurance built into pipelines'], alt:'Foundry Data Engineer · Data Quality & Assurance Engineer', ev:['dataloom','entity','lakehouse']}
-];
-const byId = Object.fromEntries(cs.map(c=>[c.id,c]));
-const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
-tabs.innerHTML = roles.map((r,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===0}" data-i="${i}">${r.k}</button>`).join('');
-const showRole = i => {
-  const r = roles[i];
-  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.i==i));
-  panel.innerHTML = `<div><p class="kick">For teams hiring a ${r.k.toLowerCase()}</p><h3>${r.h}</h3><p>${r.p}</p><ul>${r.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="alts">Also fits: ${r.alt}</p><div class="cta" style="margin-top:18px"><a class="btn p" href="${LINKEDIN}">Talk on LinkedIn</a></div></div><div class="ev"><p class="kick">Evidence</p>${r.ev.map(id=>`<a href="#cs-${id}">${byId[id].title}<span>${byId[id].m[0][0]} · ${byId[id].m[0][1]}</span></a>`).join('')}</div>`;
-};
-tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showRole(+b.dataset.i); });
-tabs.addEventListener('keydown', e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const cur = +tabs.querySelector('[aria-selected=true]').dataset.i; const n = (cur + (e.key==='ArrowRight'?1:-1) + roles.length) % roles.length; showRole(n); tabs.children[n].focus(); });
-showRole(0);
-
-const skills = [
- ['Pipelines and orchestration','Batch, CDC and event-triggered loads.',['Airflow 3','Spark','Kafka','SeaTunnel','Oracle GoldenGate','Azure Data Factory']],
- ['Lakehouse and serving','Open table formats and fast query layers.',['Iceberg','Nessie','Kyuubi','StarRocks','Elasticsearch','Object storage']],
- ['Modelling and quality','Getting the grain and definitions right.',['Medallion design','Source-to-target mapping','Entity resolution','SQL check operators','OpenMetadata']],
- ['Analytics and data science','Questions that end in decisions.',['Segmentation','Churn models','A/B testing','Pricing analytics','Catchment analysis','Business cases']],
- ['Applied AI','AI on top of governed, masked data.',['Multi-agent systems','LLM Q&A','Qwen NER','PII masking','MCP servers']],
- ['Platform and languages','Where it all runs.',['Python','SQL','Kubernetes','Keycloak','Apache Ranger','Azure data platform','Palantir Foundry']]
-];
-document.getElementById('sk').innerHTML = skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p><div class="tags">${s[2].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
-
-const home = document.getElementById('home'), detail = document.getElementById('detail');
-const renderCase = c => {
-  const others = cs.filter(x=>x.id!==c.id).slice(0,8).filter((x,i,a)=>x.cat!==c.cat).slice(0,3);
-  detail.innerHTML = `<section class="dh"><div class="wrap">
-    <p class="crumb"><a href="#case-studies">Case studies</a> / ${c.cat}</p>
-    <h1>${c.title}</h1><p class="lead">${c.sum}</p>
-    <div class="meta"><div><span>Context</span>${c.ctx}</div><div><span>My role</span>${c.role}</div><div><span>Area</span>${c.cat}</div></div>
-    <div class="big">${c.m.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  </div></section>
-  <div class="wrap body"><article>
-    <h2>Why this existed</h2><p>${c.why}</p>
-    <h2>How the data flows</h2><div class="flow">${c.flow.map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('')}</div>
-    <h2>Key decisions</h2><div class="dec">${c.dec.map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join('')}</div>
-    <h2>What shipped</h2><ul>${c.ship.map(s=>`<li>${s}</li>`).join('')}</ul>
-    <h2>Related work</h2><div class="rel">${others.map(o=>`<a class="card" href="#cs-${o.id}"><p class="cat">${o.cat}</p><h3 style="font-size:19px">${o.title}</h3></a>`).join('')}</div>
-  </article><aside><div class="box"><p class="kick">Stack</p><div class="tags">${c.stack.map(t=>`<span>${t}</span>`).join('')}</div><div style="margin-top:22px;display:grid;gap:10px"><a class="btn p" href="${LINKEDIN}">Discuss this work</a><a class="btn" href="#case-studies">All case studies</a></div></div></aside></div>`;
-};
-const route = () => {
-  const h = location.hash.slice(1);
-  const c = h.startsWith('cs-') && byId[h.slice(3)];
-  if (c) { renderCase(c); home.style.display='none'; detail.style.display='block'; window.scrollTo(0,0); document.title = c.title + ' · Arbab'; }
-  else { detail.style.display='none'; home.style.display='block'; document.title = 'Arbab · Data engineering portfolio'; if (h) { const t = document.getElementById(h); if (t) t.scrollIntoView(); } }
-};
-addEventListener('hashchange', route); route();
+if (cardsEl) {
+  cardsEl.innerHTML = CSL.map(c => `<a class="p-cases-card" href="#cs-${c.id}" data-area="${E(c.area)}">
+    <div class="p-cases-top"><span class="p-cases-ico" aria-hidden="true">${I(c.icon)}</span><p class="p-cases-area"><b>${E(c.area)}</b>${E(c.cat)}</p></div>
+    <h3>${E(c.title)}</h3>
+    <p class="p-cases-sum">${E(c.sum)}</p>
+    <div class="p-cases-stats">${c.m.map(x => `<div><b>${E(x[0])}</b><span>${E(x[1])}</span></div>`).join('')}</div>
+    <div class="p-cases-foot"><span>${E(c.ctx)}</span><span class="p-cases-more">Read case study ${icoOr('arrow', ARROW)}</span></div>
+  </a>`).join('');
 }
+
+const applyFilter = area => {
+  if (!cardsEl) return;
+  let n = 0;
+  cardsEl.querySelectorAll('.p-cases-card').forEach(a => {
+    const show = area === 'All' || a.dataset.area === area;
+    a.hidden = !show; if (show) n++;
+  });
+  if (chipsEl) chipsEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+  if (countEl) countEl.textContent = area === 'All' ? `Showing all ${CSL.length} case studies` : `Showing ${n} of ${CSL.length}: ${area}`;
+};
+
+if (chipsEl) {
+  chipsEl.innerHTML = AREAS.map(a => {
+    const n = a === 'All' ? CSL.length : CSL.filter(c => c.area === a).length;
+    return `<button type="button" class="p-cases-chip" data-area="${E(a)}" aria-pressed="${a === 'All'}">${E(a)} <i aria-hidden="true">${n}</i><span class="sr"> (${n})</span></button>`;
+  }).join('');
+  chipsEl.addEventListener('click', e => { const b = e.target.closest('button[data-area]'); if (b) applyFilter(b.dataset.area); });
+}
+applyFilter('All');
+
+/* ---------- Detail view ---------- */
+const home = document.getElementById('home');
+const detail = document.getElementById('detail');
+
+const related = c => {
+  const same = CSL.filter(x => x.id !== c.id && x.area === c.area);
+  const rest = CSL.filter(x => x.id !== c.id && x.area !== c.area);
+  return same.concat(rest).slice(0, 3);
+};
+
+const renderCase = c => {
+  const i = CSL.indexOf(c), prev = CSL[i - 1], next = CSL[i + 1];
+  const n = c.flow.length;
+  detail.innerHTML = `<div class="p-detail">
+  <section class="p-detail-hd"><div class="wrap">
+    <p class="p-detail-crumb"><a href="#case-studies">Case studies</a><span aria-hidden="true">/</span><span>${E(c.area)}</span><span aria-hidden="true">/</span><span>${E(c.cat)}</span></p>
+    <div class="p-detail-tag"><span class="p-detail-ico" aria-hidden="true">${I(c.icon)}</span><p><b>${E(c.area)}</b>${E(c.cat)}</p></div>
+    <h1 tabindex="-1">${E(c.title)}</h1>
+    <p class="p-detail-sum">${E(c.sum)}</p>
+    <div class="p-detail-meta">
+      <div>${I('map')}<p style="margin:0"><span>Context</span>${E(c.ctx)}</p></div>
+      <div>${I('users')}<p style="margin:0"><span>My role</span>${E(c.role)}</p></div>
+      <div>${I('target')}<p style="margin:0"><span>Area</span>${E(c.cat)}</p></div>
+    </div>
+    <h2 class="sr">At a glance</h2>
+    <div class="p-detail-stats">${c.m.map(x => `<div><b>${E(x[0])}</b><span>${E(x[1])}</span></div>`).join('')}</div>
+  </div></section>
+
+  <div class="wrap">
+    <section class="p-detail-sec" aria-labelledby="pd-problem">
+      <div class="p-detail-problem">
+        <span class="p-detail-pi" aria-hidden="true">${I('target')}</span>
+        <div><h2 id="pd-problem">The problem</h2><p>${E(c.why)}</p></div>
+      </div>
+    </section>
+
+    <section class="p-detail-sec" aria-labelledby="pd-flow">
+      <h2 id="pd-flow">How the data flows</h2>
+      <p class="p-detail-note">${n} steps, from first input to the people who use it.</p>
+      <ol class="p-detail-flow" style="--n:${n}">${c.flow.map((f, k) => `<li>
+        <span class="p-detail-n" aria-hidden="true">${k + 1}</span>
+        <div class="p-detail-box"><b>${E(f[0])}</b><span>${E(f[1])}</span></div>
+        ${k < n - 1 ? `<span class="p-detail-arr" aria-hidden="true">${ARROW}</span>` : ''}
+      </li>`).join('')}</ol>
+    </section>
+
+    <div class="p-detail-body">
+      <div>
+        <section class="p-detail-sec" aria-labelledby="pd-dec">
+          <h2 id="pd-dec">Key decisions</h2>
+          <div class="p-detail-dec">${c.dec.map((d, k) => `<div><span class="p-detail-dn" aria-hidden="true">${k + 1}</span><b>${E(d[0])}</b><p>${E(d[1])}</p></div>`).join('')}</div>
+        </section>
+        <section class="p-detail-sec" aria-labelledby="pd-ship">
+          <h2 id="pd-ship">What shipped</h2>
+          <ul class="p-detail-ship">${c.ship.map(s => `<li><span class="p-detail-ck" aria-hidden="true">${icoOr('check', CHECK)}</span><span>${E(s)}</span></li>`).join('')}</ul>
+        </section>
+      </div>
+      <aside class="p-detail-aside" aria-label="Stack and contact">
+        <div class="p-detail-box2">
+          <h2>Stack</h2>
+          <p class="p-detail-k">${c.stack.length} tools used on this work</p>
+          <div class="tags">${c.stack.map(t => `<span>${E(t)}</span>`).join('')}</div>
+          <hr>
+          <div class="p-detail-ctas">
+            <a class="btn p" href="${E(LI)}" target="_blank" rel="noopener">${I('linkedin')}Discuss this work</a>
+            <a class="btn" href="#case-studies">${BACK}All case studies</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="p-detail-sec" aria-labelledby="pd-rel">
+      <h2 id="pd-rel">Related case studies</h2>
+      <div class="p-detail-rel">${related(c).map(o => `<a href="#cs-${o.id}"><span class="p-detail-ico" aria-hidden="true">${I(o.icon)}</span><span><small>${E(o.area)} · ${E(o.cat)}</small><strong>${E(o.title)}</strong><em>${E(o.m[0][0])} · ${E(o.m[0][1])}</em></span></a>`).join('')}</div>
+    </section>
+
+    <nav class="p-detail-pn" aria-label="More case studies">
+      ${prev ? `<a href="#cs-${prev.id}"><span>${BACK}Previous</span><strong>${E(prev.title)}</strong></a>` : ''}
+      ${next ? `<a class="p-detail-next" href="#cs-${next.id}"><span>Next${ARROW}</span><strong>${E(next.title)}</strong></a>` : ''}
+    </nav>
+  </div>
+  </div>`;
+};
+
+/* ---------- Router ---------- */
+let onDetail = false;
+const route = () => {
+  let h = location.hash.slice(1);
+  try { h = decodeURIComponent(h); } catch (e) {}
+  const c = h.startsWith('cs-') ? byId[h.slice(3)] : null;
+  if (c && detail) {
+    renderCase(c);
+    if (home) home.style.display = 'none';
+    detail.style.display = 'block';
+    onDetail = true;
+    window.scrollTo(0, 0);
+    document.title = c.title + ' · Arbab';
+    const h1 = detail.querySelector('h1');
+    if (h1) h1.focus({ preventScroll: true });
+  } else {
+    if (detail) { detail.style.display = 'none'; detail.innerHTML = ''; }
+    if (home) home.style.display = '';
+    document.title = HOME_TITLE;
+    const wasDetail = onDetail; onDetail = false;
+    const t = h && document.getElementById(h);
+    if (t) requestAnimationFrame(() => t.scrollIntoView());
+    else if (wasDetail) window.scrollTo(0, 0);
+  }
+};
+window.addEventListener('hashchange', route);
+route();
+}
+
+}catch(e){console.error("30-cases.js",e)}
+try{
+{
+  const icon = n => (window.ICON ? window.ICON(n) : '');
+  const roots = document.querySelectorAll('.p-exp, .p-skills');
+
+  // Icons
+  roots.forEach(r => r.querySelectorAll('[data-icon]').forEach(el => {
+    const svg = icon(el.dataset.icon);
+    if (svg) { el.innerHTML = svg; el.setAttribute('aria-hidden', 'true'); }
+  }));
+
+  // Case-study links on experience cards (uses window.CS from part 30 if present)
+  const list = Array.isArray(window.CS) ? window.CS : [];
+  const byId = Object.fromEntries(list.map(c => [c.id, c]));
+  const e = typeof esc === 'function' ? esc : (s => String(s));
+  document.querySelectorAll('.p-exp .p-exp-cs[data-cs]').forEach(box => {
+    const items = box.dataset.cs.split(',').map(id => byId[id.trim()]).filter(Boolean);
+    if (!items.length) return;
+    box.innerHTML = `<p>Case studies from this role</p><div>${items.map(c =>
+      `<a href="#cs-${e(c.id)}" title="${e(c.title)}">${e(c.cat || c.title)}${icon('arrow')}</a>`).join('')}</div>`;
+  });
+
+  // Bars grow in once when the chart scrolls into view (skipped for reduced motion)
+  const chart = document.querySelector('.p-exp .p-exp-chart');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (chart && !reduce && 'IntersectionObserver' in window) {
+    const r = chart.getBoundingClientRect();
+    if (r.top > innerHeight) {
+      chart.classList.add('p-exp-anim');
+      const io = new IntersectionObserver(ents => {
+        if (ents.some(x => x.isIntersecting)) { chart.classList.add('p-exp-in'); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(chart);
+    }
+  }
+}
+
+}catch(e){console.error("20-experience.js",e)}
+try{
+{
+  const ic = n => (window.ICON ? window.ICON(n) : '');
+  const ESC = typeof esc === 'function' ? esc : s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const LI = typeof LINKEDIN === 'string' ? LINKEDIN : 'https://www.linkedin.com/in/arbab-ejazi/';
+
+  // Fallback titles taken from the current page, used only if window.CS is missing.
+  const FALLBACK = {
+    medallion: 'Medallion lakehouse and search layer for national-scale government data',
+    entity: 'One vehicle profile from five to six government sources',
+    dataloom: 'Data Loom: a multi-agent AI data analyst with PII masking',
+    lakehouse: 'Pipeline engineering on an open lakehouse with Airflow 3',
+    noor: 'Annual pass segmentation, retention and next best action',
+    pricing: 'Store-level pricing and A/B testing across four theme parks',
+    steel: 'Blast furnace sensor pipelines and coke quality prediction',
+    retail: 'Retail reporting and catchment analysis for store growth'
+  };
+  const csList = Array.isArray(window.CS) ? window.CS : [];
+  const byId = Object.fromEntries(csList.map(c => [c.id, c]));
+
+  const roles = [
+    {k:'Data Engineer', icon:'pipeline', h:'Pipelines that land, conform and serve data at government scale.', p:'Hands-on with Spark, Iceberg, Nessie, Kyuubi and Airflow 3, plus earlier Azure Data Factory work.', pts:['Medallion pipelines from raw feeds to search indexes','CDC with Oracle GoldenGate and Kafka-triggered loads','Quality checks inside every DAG'], alt:['Senior Data Engineer','Lead Data Engineer','Head of Data Engineering'], ev:['medallion','lakehouse','entity']},
+    {k:'Analytics Engineer', icon:'layers', h:'Models and KPIs the business can trust and reuse.', p:'I sit between engineering and the business: mappings, models, metrics and the definitions behind them.', pts:['Source-to-target mappings and gold-layer models','KPI design for new datasets','Consistent metric definitions over time'], alt:['Analytics Engineer','Lead Analytics Engineer'], ev:['medallion','entity','retail']},
+    {k:'Data & BI Analyst', icon:'chart', h:'From a question to a decision, with the numbers to back it.', p:'Segmentation, churn, pricing and A/B tests, and reporting that runs every week.', pts:['10+ use cases on the NOOR programme','A/B tested pricing across four parks','Executive business cases and five-year models'], alt:['Lead Data Analyst','Customer Insights Lead','Business Insight Analyst'], ev:['noor','pricing','retail']},
+    {k:'Data Modeller', icon:'database', h:'Getting the grain right before anything gets built.', p:'Entity design, IDs, standardisation and column pruning for newly arrived datasets.', pts:['Chassis-grain vehicle entity across five to six sources','Person and venue profiles','ID design and code standardisation'], alt:['Data Modeler','Data Architect'], ev:['entity','medallion','lakehouse']},
+    {k:'Foundry & AI data', icon:'brain', h:'Ontology-style thinking and AI on top of governed data.', p:'Palantir Foundry certified (2025), with an AI data analyst and pipeline assistant work behind me.', pts:['Multi-agent AI analyst with PII masking','Entity and profile modelling','Quality and assurance built into pipelines'], alt:['Foundry Data Engineer','Data Quality & Assurance Engineer'], ev:['dataloom','entity','lakehouse']}
+  ];
+
+  const tabs = document.getElementById('p-roles-tabs');
+  const panel = document.getElementById('p-roles-panel');
+
+  const evItem = id => {
+    const c = byId[id];
+    const title = c && c.title ? c.title : FALLBACK[id];
+    if (!title) return '';
+    let sub = '';
+    if (c) {
+      const m0 = Array.isArray(c.m) && c.m[0] ? c.m[0] : null;
+      const area = c.area || c.cat || '';
+      sub = [area, m0 ? m0[0] + ' ' + m0[1] : ''].filter(Boolean).join(' · ');
+    }
+    const icon = c && c.icon ? c.icon : 'chart';
+    return `<li><a href="#cs-${ESC(id)}"><span class="p-roles-evic" aria-hidden="true">${ic(icon)}</span><span class="p-roles-evt"><b>${ESC(title)}</b>${sub ? `<span>${ESC(sub)}</span>` : ''}</span><span class="p-roles-arr" aria-hidden="true">${ic('arrow')}</span></a></li>`;
+  };
+
+  if (tabs && panel) {
+    tabs.innerHTML = roles.map((r, i) =>
+      `<button type="button" class="p-roles-tab" role="tab" id="p-roles-tab-${i}" aria-controls="p-roles-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}"><span aria-hidden="true">${ic(r.icon)}</span>${ESC(r.k)}</button>`
+    ).join('');
+    const btns = Array.from(tabs.querySelectorAll('[role=tab]'));
+
+    const show = (i, focus) => {
+      const r = roles[i];
+      btns.forEach((b, j) => {
+        b.setAttribute('aria-selected', String(j === i));
+        b.tabIndex = j === i ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', 'p-roles-tab-' + i);
+      panel.innerHTML = `<div>
+          <p class="p-roles-for">For teams hiring a ${ESC(r.k.toLowerCase())}</p>
+          <h3 class="p-roles-h">${ESC(r.h)}</h3>
+          <p class="p-roles-p">${ESC(r.p)}</p>
+          <p class="p-roles-sub">What I bring</p>
+          <ul class="p-roles-proof">${r.pts.map(x => `<li><span class="p-roles-ck" aria-hidden="true">${ic('check')}</span><span>${ESC(x)}</span></li>`).join('')}</ul>
+          <p class="p-roles-sub">Also fits</p>
+          <div class="p-roles-alts">${r.alt.map(a => `<span>${ESC(a)}</span>`).join('')}</div>
+          <div class="p-roles-cta"><a class="btn p li" href="${ESC(LI)}" rel="noopener">Talk on LinkedIn</a></div>
+        </div>
+        <div class="p-roles-ev">
+          <p class="p-roles-sub">Evidence</p>
+          <p class="p-roles-evnote">Case studies that show this work.</p>
+          <ul class="p-roles-evlist">${r.ev.map(evItem).join('')}</ul>
+        </div>`;
+      if (focus) btns[i].focus();
+    };
+
+    tabs.addEventListener('click', e => {
+      const b = e.target.closest('[role=tab]');
+      if (b) show(+b.dataset.i, false);
+    });
+    tabs.addEventListener('keydown', e => {
+      const cur = btns.findIndex(b => b.getAttribute('aria-selected') === 'true');
+      let n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (cur + 1) % roles.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (cur - 1 + roles.length) % roles.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = roles.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      show(n, true);
+    });
+    show(0, false);
+  }
+
+  // Approach step icons
+  document.querySelectorAll('#p-approach-steps .p-approach-step').forEach(li => {
+    const slot = li.querySelector('.p-approach-ic');
+    if (slot) slot.outerHTML = ic(li.dataset.icon) || '<span class="p-approach-ic"></span>';
+  });
+
+  // CTA icons and LinkedIn link
+  document.querySelectorAll('.p-cta .p-cta-facts li').forEach(li => {
+    const slot = li.querySelector('.p-cta-fic');
+    if (slot) slot.innerHTML = ic(li.dataset.icon);
+  });
+  const liSlot = document.querySelector('.p-cta .p-cta-li');
+  if (liSlot) liSlot.outerHTML = ic('linkedin');
+  document.querySelectorAll('.p-cta a.li, .p-foot a.li').forEach(a => { a.href = LI; });
+}
+
+}catch(e){console.error("40-roles.js",e)}
 </script>
 </body>
 </html>
