@@ -11,7 +11,7 @@ import {initUI,stepUI,ui,talk,openMap,shut,$,radio,mallScreen} from './ui.js';
 import {startAudio,stepAudio,play,audio,setStation,toggleSound} from './audio.js';
 import {G} from './state.js';
 const touch=matchMedia('(pointer:coarse)').matches;
-const Q=[{far:480,dpr:.75,shadow:1024,sr:60,msaa:0,ao:0,rays:0,lights:2,cars:14,peds:14,grass:0,rain:900},{far:720,dpr:1,shadow:1536,sr:70,msaa:2,ao:0,rays:1,lights:3,cars:20,peds:28,grass:9000,rain:1600},{far:1000,dpr:1.25,shadow:2048,sr:85,msaa:4,ao:1,rays:1,lights:4,cars:28,peds:44,grass:26000,rain:2600},{far:1700,dpr:1.75,shadow:4096,sr:110,msaa:4,ao:1,rays:1,lights:5,cars:36,peds:60,grass:52000,rain:3600}];
+const Q=[{far:480,dpr:.75,shadow:1024,sr:60,msaa:0,ao:0,rays:0,lights:2,cars:14,peds:14,grass:0,rain:900},{far:720,dpr:1,shadow:1536,sr:70,msaa:0,ao:0,rays:1,lights:3,cars:20,peds:28,grass:9000,rain:1600},{far:1000,dpr:1.25,shadow:2048,sr:85,msaa:4,ao:1,rays:1,lights:4,cars:28,peds:44,grass:26000,rain:2600},{far:1700,dpr:1.75,shadow:4096,sr:110,msaa:4,ao:1,rays:1,lights:5,cars:36,peds:60,grass:52000,rain:3600}];
 let ren,scene,cam,post,q;
 const save=()=>{try{localStorage.ranchi1=JSON.stringify({met:[...G.met],flowers:[...G.flowers],done:G.done,cash:G.cash,outfit:G.outfit})}catch{}};
 try{const s=JSON.parse(localStorage.ranchi1||'null');if(s){G.met=new Set(s.met);G.flowers=new Set(s.flowers);G.done=s.done||{};G.cash=s.cash??200;G.outfit=D.LOOKS[s.outfit]?s.outfit:undefined}}catch{}
@@ -64,11 +64,14 @@ export function tick(dt){T+=dt;G.frame=(G.frame||0)+1;if(G.flow&&G.mode=='play')
 function loop(now){requestAnimationFrame(loop);if(G.stop)return;const raw=Math.max(0,now-last)/1000;last=now;const dt=clamp(raw,.001,.06);tick(dt);ren.info.reset();{const n=G.q>1||G.frame%2==0;ren.shadowMap.autoUpdate=false;if(n)ren.shadowMap.needsUpdate=true}post.render(scene,cam,T);if(fr>5)G.fps=Math.round(fr/acc);G.perf=(G.fps||'…')+' fps · '+Math.round((G.scale||1)*100)+'% resolution';
   // keep the frame rate by trimming the 3D resolution a little, and give it back when there is room
   if(raw<.25&&!document.hidden&&G.mode=='play'){ft.push(raw*1000);acc+=raw;fr++;if(acc>2){ft.sort((a,b)=>a-b);const m=ft[ft.length>>1];acc=fr=0;ft=[];adapt(m)}}}
-let ft=[],calm=0,low=0,settle=0;
+let ft=[],calm=0,low=0,settle=0,m0=0,hold=0;
 export function adapt(ms){ // ms: the median frame over two seconds, so single hitches don't count
-  if(settle<2){settle++;return}if(!G.auto)return;const s=G.scale||1;
-  if(ms>31){calm=0;if(s>.8){setScale(Math.max(.8,s-.07));low=0}else if(ms>50&&++low>5&&G.q>0){low=0;G.events.quality(G.q-1);G.auto=true;settle=0;ui.toast('Picture set to '+['Low','Medium','High'][G.q]+' to keep it smooth. Change it under the sun button.')}}
-  else{low=0;if(ms<24&&s<1){if(++calm>3){calm=0;setScale(Math.min(1,s+.07))}}else calm=0}}
+  if(settle<2){settle++;return}if(!G.auto)return;const s=G.scale||1;if(hold>0){hold--;return}
+  if(ms>31){calm=0;if(s==1){m0=ms;low=0;setScale(.8);settle=1;return}
+    // Fewer pixels didn't help, so something else is the limit (battery saver, another app). Give the sharp picture back.
+    if(ms>m0*.88){setScale(1);hold=60;return}
+    if(ms>50&&++low>5&&G.q>0){low=0;G.events.quality(G.q-1);G.auto=true;settle=0;ui.toast('Picture set to '+['Low','Medium','High'][G.q]+' to keep it smooth. Change it under the sun button.')}}
+  else{low=0;if(s<1&&ms<22){if(++calm>4){calm=0;setScale(1)}}else calm=0}}
 function setScale(s){G.scale=s;post.size(Math.round(ren.domElement.width*s),Math.round(ren.domElement.height*s))}
 window.ranchi={adapt,G,THREE,view,keys,W,start,stop,teleport,tick,run,use,H,groundAt,get scene(){return scene},get cam(){return cam},get ren(){return ren},draw(){ren.shadowMap.needsUpdate=true;ren.info.reset();post.render(scene,cam,T)},enterCity};
 boot();
