@@ -25,13 +25,13 @@ async function boot(){
   try{await Promise.race([Promise.all([document.fonts.load('700 40px Mukta','राँची Ranchi'),document.fonts.load('400 40px "Rozha One"','राँची')]),new Promise(r=>setTimeout(r,2500))])}catch{}
   const jobs=[...STEPS,['Waking the neighbourhood',()=>{initVehicleMats();scene.add(W.group);initSim(scene,q)}],['Finding your scooter keys',()=>{initPlay(scene,cam);initMissions(scene);if(q.grass){G.grass=makeGrass(q.grass);scene.add(G.grass)}}],['Lighting the lamps',()=>{initSky(scene,cam,ren,q);post=new Post(ren,q);initUI(cam);resize()}]];
   for(let i=0;i<jobs.length;i++){bar(jobs[i][0],i/(jobs.length+1));await paint();jobs[i][1]()}
-  bar('Pouring the chai',jobs.length/(jobs.length+1));await paint();title(0);G.snap=1;stepSky(.1,0,G.focus);stepSim(.02,0);post.render(scene,cam,0);G.snap=0;bar('Johar!',1);G.ready=true;document.body.classList.add('ready');if(G.soft)$('soft').hidden=false;$('enter').disabled=false;$('enter').focus({preventScroll:true});last=performance.now();requestAnimationFrame(loop)}
+  bar('Pouring the chai',jobs.length/(jobs.length+1));await paint();title(0);G.snap=1;stepSky(.1,0,G.focus);stepSim(.02,0);ren.setRenderTarget(post.s);ren.compile(scene,cam);ren.setRenderTarget(null);post.render(scene,cam,0);G.snap=0;bar('Johar!',1);G.ready=true;document.body.classList.add('ready');if(G.soft)$('soft').hidden=false;$('enter').disabled=false;$('enter').focus({preventScroll:true});last=performance.now();requestAnimationFrame(loop)}
 function bar(s,v){$('ls').textContent=s;$('lp').textContent=Math.round(v*100)+'%';$('lb').style.width=v*100+'%'}
 function fail(s){$('load').innerHTML='';$('load').textContent=s}
 addEventListener('error',e=>{if(!G.ready)fail('Something stopped the city from loading: '+e.message)});addEventListener('unhandledrejection',e=>{if(!G.ready)fail('Something stopped the city from loading: '+(e.reason?.message||e.reason))});
-function resize(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,q.dpr)*(G.scale||1);ren.setPixelRatio(d);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();post.size(Math.round(w*d),Math.round(h*d))}
+function resize(){const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,q.dpr);ren.setPixelRatio(d);ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();setScale(G.scale||1)}
 addEventListener('resize',()=>post&&resize());
-G.events.quality=i=>{G.auto=false;G.q=i;const n=Q[i];q={...n,lights:q.lights};post.dispose();post=new Post(ren,q);G.scale=1;const s=sky.sun;s.castShadow=n.shadow>0;s.shadow.mapSize.setScalar(n.shadow);s.shadow.map?.dispose();s.shadow.map=null;const S=s.shadow.camera;S.left=S.bottom=-n.sr;S.right=S.top=n.sr;sky.q0=n.sr;S.updateProjectionMatrix();if(G.grass){scene.remove(G.grass);G.grass=null}if(n.grass){G.grass=makeGrass(n.grass);scene.add(G.grass)}resize();G.events.qs()};
+G.events.quality=i=>{G.auto=false;G.q=i;const n=Q[i];q={...n,lights:q.lights};post.dispose();post=new Post(ren,q);G.scale=1;settle=0;const s=sky.sun;s.castShadow=n.shadow>0;s.shadow.mapSize.setScalar(n.shadow);s.shadow.map?.dispose();s.shadow.map=null;const S=s.shadow.camera;S.left=S.bottom=-n.sr;S.right=S.top=n.sr;sky.q0=n.sr;S.updateProjectionMatrix();if(G.grass){scene.remove(G.grass);G.grass=null}if(n.grass){G.grass=makeGrass(n.grass);scene.add(G.grass)}resize();G.events.qs()};
 /* ---------- the opening shot ---------- */
 function title(t){const h=D.HILLS[0],a=t*.045+.55,r=132+Math.sin(t*.09)*16;view.fixed=null;const y=H(h.x,h.z)+22+Math.sin(t*.07)*8;cam.position.set(h.x+Math.cos(a)*r,Math.max(y,H(h.x+Math.cos(a)*r,h.z+Math.sin(a)*r)+8),h.z+Math.sin(a)*r);const s=innerWidth>800?-36:0;cam.lookAt(h.x+Math.sin(a)*s,H(h.x,h.z)+(innerWidth>800?33:16),h.z-Math.cos(a)*s);cam.fov=innerWidth>800?56:70;cam.updateProjectionMatrix()}
 function enterCity(){if(!G.ready||G.mode=='play')return;startAudio();G.mode='play';document.body.classList.add('in');view.yaw=G.player.yaw=-2.62;view.pitch=.15;view.snap=1;G.flow=true;ui.toast(touch?'Left thumb walks, right thumb looks around':'WASD to walk · drag to look · E to talk · F to ride');setTimeout(()=>{if(!run.id&&G.met.size==0)ui.sub('Vikram is by the chowk with his auto. Go and say johar.')},4200)}
@@ -57,12 +57,18 @@ if(touch)document.body.classList.add('touch');
 document.addEventListener('visibilitychange',()=>{last=performance.now()});
 /* ---------- loop ---------- */
 function cull(){const p=cam.position,h=clamp((p.y-H(p.x,p.z)-25)/120,0,1),f=q.far*(1+h*1.1);for(const o of W.detail)o.m.visible=Math.hypot(o.x-p.x,o.z-p.z)-150<f*(o.tree?o.d:o.d*(1+h*.4))}
-let last=0,T=0,acc=0,fr=0,slow=0;
+let last=0,T=0,acc=0,fr=0;
 export function tick(dt){T+=dt;G.frame=(G.frame||0)+1;if(G.flow&&G.mode=='play')G.time=(G.time+dt/52)%24;
   if(G.mode=='title')title(T);else{const n=dt>.034?2:1;for(let i=0;i<n;i++)stepPlay(dt/n,T);stepMissions(dt,T);stepCam(dt,T)}
   if(G.frame%8==1)cull();stepSim(dt,T);stepSky(dt,T,G.mode=='title'?{x:-190,y:60,z:-425}:G.focus);if(G.mode=='play')stepUI(dt,T);mallScreen(dt,T);const f=G.focus;stepAudio(dt,{veh:G.veh,thr:Math.abs(G.I?.gas??G.I?.y??0),speed:Math.abs(f.sp||0),radio:!!G.veh,title:G.mode=='title',wind:sky.wx.wind,rain:sky.wx.rain,alt:f.y-H(f.x,f.z),fall:Math.hypot(f.x-1235,f.z+832),day:sky.night<.5&&sky.wx.rain<.2,dance:Math.hypot(f.x-W.dance[0],f.z-W.dance[2])})}
-function loop(now){requestAnimationFrame(loop);if(G.stop)return;const raw=Math.max(0,now-last)/1000;last=now;const dt=clamp(raw,.001,.06);tick(dt);ren.info.reset();{const n=G.q>1||G.frame%2==0;ren.shadowMap.autoUpdate=false;if(n)ren.shadowMap.needsUpdate=true}post.render(scene,cam,T);if(fr>5)G.fps=Math.round(fr/acc);G.perf=(G.fps||'…')+' fps · '+ren.domElement.width+'×'+ren.domElement.height;
-  // drop quality, never raise it, when frames run long
-  if(raw<.25){acc+=raw;fr++}if(acc>3){const ms=acc/fr*1000;acc=fr=0;if(G.auto&&!document.hidden){if(ms>27)slow++;else slow=0;if(slow>=2){slow=0;const s=G.scale||1;if(s>.7){G.scale=s-.15;resize()}else if(G.q>0){const a=G.q-1;G.events.quality(a);G.auto=true;G.scale=1;resize()}else if(s>.5){G.scale=s-.1;resize()}}}}}
-window.ranchi={G,THREE,view,keys,W,start,stop,teleport,tick,run,use,H,groundAt,get scene(){return scene},get cam(){return cam},get ren(){return ren},draw(){ren.info.reset();post.render(scene,cam,T)},enterCity};
+function loop(now){requestAnimationFrame(loop);if(G.stop)return;const raw=Math.max(0,now-last)/1000;last=now;const dt=clamp(raw,.001,.06);tick(dt);ren.info.reset();{const n=G.q>1||G.frame%2==0;ren.shadowMap.autoUpdate=false;if(n)ren.shadowMap.needsUpdate=true}post.render(scene,cam,T);if(fr>5)G.fps=Math.round(fr/acc);G.perf=(G.fps||'…')+' fps · '+Math.round((G.scale||1)*100)+'% resolution';
+  // keep the frame rate by trimming the 3D resolution a little, and give it back when there is room
+  if(raw<.25&&!document.hidden&&G.mode=='play'){ft.push(raw*1000);acc+=raw;fr++;if(acc>2){ft.sort((a,b)=>a-b);const m=ft[ft.length>>1];acc=fr=0;ft=[];adapt(m)}}}
+let ft=[],calm=0,low=0,settle=0;
+export function adapt(ms){ // ms: the median frame over two seconds, so single hitches don't count
+  if(settle<2){settle++;return}if(!G.auto)return;const s=G.scale||1;
+  if(ms>31){calm=0;if(s>.8){setScale(Math.max(.8,s-.07));low=0}else if(ms>50&&++low>5&&G.q>0){low=0;G.events.quality(G.q-1);G.auto=true;settle=0;ui.toast('Picture set to '+['Low','Medium','High'][G.q]+' to keep it smooth. Change it under the sun button.')}}
+  else{low=0;if(ms<24&&s<1){if(++calm>3){calm=0;setScale(Math.min(1,s+.07))}}else calm=0}}
+function setScale(s){G.scale=s;post.size(Math.round(ren.domElement.width*s),Math.round(ren.domElement.height*s))}
+window.ranchi={adapt,G,THREE,view,keys,W,start,stop,teleport,tick,run,use,H,groundAt,get scene(){return scene},get cam(){return cam},get ren(){return ren},draw(){ren.shadowMap.needsUpdate=true;ren.info.reset();post.render(scene,cam,T)},enterCity};
 boot();

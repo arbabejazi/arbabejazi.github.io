@@ -277,7 +277,7 @@ function city(){
   // back plots
   for(let i=0;i<2600;i++){const a=pick(D.URBAN),x=a[0]+rr(-1,1)*a[2],z=a[1]+rr(-1,1)*a[2];if(D.URBAN.at(x,z)<.3+R()*.3)continue;const w=(rr(2,4)|0)*3.2,d=rr(7,10),ry=(R()*4|0)*Math.PI/2+noise(x*.01,z*.01)*.5;if(fits(x,z,w,d,ry,1.6)&&slope(x,z)<.3)building(x,z,w,d,ry,'house')}
 }
-function flushChunks(){for(const c of chunks.values())for(const n in c.b){const m=c.b[n].mesh(mats[n],n!='sign');if(!m)continue;m.geometry.computeBoundingSphere();W.group.add(m);if(n=='detail'||n=='sign')W.detail.push({m,x:c.x,z:c.z,d:n=='sign'?.5:.36})}chunks.clear()}
+function flushChunks(){for(const c of chunks.values())for(const n in c.b){const m=c.b[n].mesh(mats[n],n!='sign');if(!m)continue;m.geometry.computeBoundingSphere();W.group.add(m);if(n=='detail'||n=='sign')W.detail.push({m,x:c.x,z:c.z,d:n=='sign'?.62:.48})}chunks.clear()}
 
 /* ---------- landmarks ---------- */
 const wave=(w,h,map,sx=18)=>{const g=new THREE.PlaneGeometry(w,h,sx,8);g.translate(w/2,0,0);const m=std({map,side:THREE.DoubleSide,roughness:.8});m.onBeforeCompile=s=>{s.uniforms.uT=shared.time;s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position;float k=position.x/${w.toFixed(1)};transformed.z+=sin(k*9.-uT*4.2)*k*${(w*.075).toFixed(2)}+sin(k*5.+position.y*.2-uT*2.6)*k*${(w*.05).toFixed(2)};transformed.y-=k*k*${(h*.05).toFixed(2)};`)};const me=new THREE.Mesh(g,m);me.castShadow=true;me.customDepthMaterial=undefined;return me};
