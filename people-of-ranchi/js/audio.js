@@ -1,7 +1,8 @@
 // All sound is synthesised here. The tunes are original and made up as they go.
 import {G} from './state.js';
 let ac,out,mus,sfx,eng,engF,engG,windG,rainG,fallG,noiseB,on=true,station=0,next=0,step=0,verb;
-export const STATIONS=['Jhumar FM','Lo-fi Lalpur','Ring Road Radio','Off'];
+import {CITY} from './data.js';
+export const STATIONS=CITY.stations;const AD=CITY.id=='abudhabi';
 export const audio={get on(){return on},get station(){return station}};
 const mt=n=>440*Math.pow(2,(n-69)/12);
 export function startAudio(){if(ac)return ac.resume?.();try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch{return}
@@ -20,8 +21,9 @@ export const drum=(hi)=>{if(ac)(hi?hiD:lowD)(ac.currentTime,1,sfx)};
 let flN=0;const PENT=[62,64,67,69,71,74,76,79];
 function flute(n,t,d,v=.16){const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.type='triangle';o.frequency.value=mt(n);l.frequency.value=5.4;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(5,t+d*.7);l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.06);g.gain.setValueAtTime(v*.85,t+d*.75);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(mus);o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05)}
 let gate=0;
-function music(){if(station==3)return;const bpm=[132,78,118][station],s=60/bpm/ (station==0?3:4);while(next<ac.currentTime+.18){const t=next,i=step;
-  if(station==0){const b=i%12;if([0,5,6].includes(b))lowD(t,.75);if([2,3,8,9,11].includes(b))hiD(t,b==3||b==9?.6:.38);if(b%6==0)hit(t,.03,.06,7000,2);if(i%6==0&&Math.random()<.72&&i%96<72){flN=Math.max(0,Math.min(7,flN+((Math.random()*5|0)-2)));flute(PENT[flN]+(Math.random()<.1?12:0),t,s*(Math.random()<.4?6:Math.random()<.6?3:9))}if(i%24==0)tone(mt(38),t,1.9,.16,'triangle')}
+function music(){if(station==3)return;const bpm=[AD?96:132,78,118][station],s=60/bpm/ (station==0?3:4);while(next<ac.currentTime+.18){const t=next,i=step;
+  if(station==0&&AD){const b=i%12,HJ=[62,63,66,67,69,70,72,74];if([0,6].includes(b))lowD(t,.8);if([3,8,9,11].includes(b))hiD(t,b==9?.55:.3);if(i%3==0)hit(t,.05,.05,6500,2);if(i%3==0&&Math.random()<.78&&i%96<78){flN=Math.max(0,Math.min(7,flN+((Math.random()*5|0)-2)));const n=HJ[flN];tone(mt(n-12),t,.7,.2,'triangle',mus,0,.003);tone(mt(n),t,.35,.07,'sawtooth',mus,0,.003);if(Math.random()<.3)tone(mt(n-12),t+s*1.5,.4,.12,'triangle',mus,0,.003)}if(i%24==0)tone(mt(38),t,2.4,.17,'sine')}
+  else if(station==0){const b=i%12;if([0,5,6].includes(b))lowD(t,.75);if([2,3,8,9,11].includes(b))hiD(t,b==3||b==9?.6:.38);if(b%6==0)hit(t,.03,.06,7000,2);if(i%6==0&&Math.random()<.72&&i%96<72){flN=Math.max(0,Math.min(7,flN+((Math.random()*5|0)-2)));flute(PENT[flN]+(Math.random()<.1?12:0),t,s*(Math.random()<.4?6:Math.random()<.6?3:9))}if(i%24==0)tone(mt(38),t,1.9,.16,'triangle')}
   else if(station==1){const c=[[50,57,60,65,69],[43,53,59,64,69],[48,55,59,64,67],[45,55,60,64,67]][(i/16|0)%4],sw=i%2?.05:0;if(i%16==0)c.forEach((n,k)=>tone(mt(n),t+k*.02,2.6,k?.07:.17,k?'triangle':'sine',mus,0,.03));if(i%16==0||i%16==7||i%16==10)tone(95,t+sw,.24,.6,'sine',mus,44);if(i%8==4)hit(t+sw,.16,.24,1700,.7);if(i%2==0)hit(t+sw,.03,.05,8000,1);if(Math.random()<.17)tone(mt(c[2+(Math.random()*3|0)]+12),t+sw,.8,.07,'sine',mus,0,.01)}
   else{const r=[45,45,41,43][(i/16|0)%4];if(i%4==0)tone(120,t,.2,.8,'sine',mus,42);if(i%8==4)hit(t,.13,.3,2100,.8);if(i%4==2)hit(t,.04,.13,8200,1);if(i%2==0||i%16==7)tone(mt(r-12+(i%8==6?12:0)),t,.16,.24,'sawtooth',mus);const a=[0,3,7,10,12,10,7,3];if(i%64>31||i%2==0)tone(mt(r+24+a[i%8]),t,.13,.055,'square',mus);if(i%16==0)[0,3,7].forEach(n=>tone(mt(r+12+n),t,1.7,.045,'sawtooth',mus,0,.2))}
   next+=s;step++}}

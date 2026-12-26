@@ -70,7 +70,7 @@ export function stepSky(dt,t,focus){
   rain.visible=wx.rain>.03;const ru=rain.material.uniforms;ru.o.value=wx.rain*1.25;ru.c.value.copy(cam.position);ru.l.value.copy(cH).lerp(tmp.set('#fff'),.6);
   const lit=tmp.copy(cS).multiplyScalar(I*.2).add(gray.copy(cM).multiplyScalar(.75));for(const m of W.fallMats){m.uniforms.lit.value.copy(lit);m.uniforms.fogColor.value.copy(fc);m.uniforms.fogDensity.value=scene.fog.density}
   if(G.grass){const u=G.grass.material.uniforms;u.cam.value.copy(cam.position);u.sun.value.copy(sun.color).multiplyScalar(sun.intensity);u.amb.value.copy(cM).multiplyScalar(.5).addScalar(.06);u.fogColor.value.copy(fc);u.fogDensity.value=scene.fog.density}
-  const FD=(cam.position.x-1235)**2+(cam.position.z+832)**2<250000;for(const s of W.mist){s.visible=FD;if(!FD)continue;const d=s.userData,q=(t*d.v+d.p)%1;s.position.set(1235+d.s*.707+d.t*.707,-3+q*13,-832-d.s*.707+d.t*.707);s.scale.setScalar(d.z*(.5+q));s.material.opacity=Math.sin(q*Math.PI)*.3;s.material.color.copy(lit)}
+  const FD=W.mist.length&&(cam.position.x-1235)**2+(cam.position.z+832)**2<250000;for(const s of W.mist){s.visible=FD;if(!FD)continue;const d=s.userData,q=(t*d.v+d.p)%1;s.position.set(1235+d.s*.707+d.t*.707,-3+q*13,-832-d.s*.707+d.t*.707);s.scale.setScalar(d.z*(.5+q));s.material.opacity=Math.sin(q*Math.PI)*.3;s.material.color.copy(lit)}
 }
 
 /* ---------- finishing passes ---------- */
